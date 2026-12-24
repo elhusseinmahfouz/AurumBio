@@ -43,6 +43,11 @@ export default function Introduction() {
         <ReactionStudio mode="sqr" />
         <p className="diagram-note">SQR acts on sulfide; it does not directly dissolve gold or oxidize an entire ore. <a href="https://doi.org/10.1021/bi9003827" target="_blank" rel="noreferrer">SQR structure and function ↗</a> · <a href="https://enzyme.expasy.org/EC/1.8.5.4" target="_blank" rel="noreferrer">EC 1.8.5.4 ↗</a></p>
       </div>
+      <div className="intro-story panel">
+        <p className="eyebrow">04 · The reference</p>
+        <h3>Why Type V SQR?</h3>
+        <p>I chose Type V SQR because a well-characterized enzyme from <i>Acidianus ambivalens</i> is available as a structural reference (<a href="https://www.rcsb.org/structure/3H8L" target="_blank" rel="noreferrer">PDB: 3H8L</a>). This allowed me to compare SQR proteins from different acidophilic microorganisms and investigate their sequence and structural similarities.</p>
+      </div>
       <div className="intro-bridge panel">
         <div><p className="eyebrow">From biomining to bioinformatics</p><h3>Why compare SQR?</h3><p>This project focuses on biooxidation. I compare SQR homologs from acidophilic bacteria and archaea to explore their similarities, differences and potential relevance to sulfur metabolism. No gold extraction or enzyme activity was measured.</p></div>
         <a href="#question" className="intro-next">Research question <ArrowRight size={18}/></a>
