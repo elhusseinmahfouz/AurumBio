@@ -510,17 +510,14 @@ export default function Research() {
         </div>
         <div className="conclusion">
           <p className="eyebrow">CONCLUSION</p>
-          <h3>
-            A shared SQR family, with distinct evolutionary and functional
-            features.
-          </h3>
+          <h3>Shared features across five SQR proteins.</h3>
           <p>
-            Comparative bioinformatics supports the identification of five
-            acidophilic SQR homologs with conserved structural and
-            catalytic-site features. The workflow demonstrates sequence
-            retrieval, alignment, phylogenetic inference, annotation, structure
-            prediction and visualization. The relationship to biomining is
-            mechanistic context, not a demonstrated increase in gold recovery.
+            Our bioinformatics analysis showed that the five SQR proteins share
+            conserved sequence and structural features, although some important
+            amino acids differ. These findings help us understand the potential
+            role of SQR in sulfur metabolism and biooxidation. However,
+            experimental studies are needed to confirm enzyme activity and its
+            impact on gold recovery.
           </p>
         </div>
         <div className="panel">
