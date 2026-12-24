@@ -28,7 +28,7 @@ export default function Introduction() {
         <h3>How does biooxidation facilitate gold recovery?</h3>
         <p>In refractory gold ores, gold can be trapped inside sulfide minerals. Microbial oxidation opens up this mineral matrix, exposing the gold for later recovery.</p>
         <ReactionStudio mode="ore" />
-        <p className="diagram-note">Conceptual illustration, not a chemical equation or a measured gold recovery result. <a href="https://doi.org/10.1186/1475-2859-4-13" target="_blank" rel="noreferrer">Scientific background ↗</a></p>
+        <p className="diagram-note">Conceptual illustration, not a chemical equation or a measured gold recovery result.</p>
       </div>
       <div className="intro-block">
         <p className="eyebrow">03 · The enzyme</p>
