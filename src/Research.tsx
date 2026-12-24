@@ -559,22 +559,11 @@ export default function Research() {
             <p className="eyebrow">REFERENCES</p>
             <h2>References &amp; research files</h2>
           </div>
-          <p>Scientific background and original NCBI records for the five proteins.</p>
+          <p>SQR literature and original NCBI flatfiles for the five proteins.</p>
         </div>
         <div className="two">
           <div className="panel">
-            <h3 id="biooxidation-references">Biooxidation &amp; biomining</h3>
-            <ol className="refs">
-              <li>
-                Rawlings DE (2005). Characteristics and adaptability of iron- and sulfur-oxidizing microorganisms used for the recovery of metals from minerals and their concentrates. <i>Microbial Cell Factories</i> 4:13.{" "}
-                <a href="https://doi.org/10.1186/1475-2859-4-13" target="_blank" rel="noreferrer">Article ↗</a>
-              </li>
-              <li>
-                Roberto FF &amp; Schippers A (2022). Progress in bioleaching: part B, applications of microbial processes by the minerals industries. <i>Applied Microbiology and Biotechnology</i> 106:5913–5928.{" "}
-                <a href="https://doi.org/10.1007/s00253-022-12085-9" target="_blank" rel="noreferrer">Article ↗</a>
-              </li>
-            </ol>
-            <h3 className="spaced" id="sqr-references">Sulfide:quinone oxidoreductase (SQR)</h3>
+            <h3 id="sqr-references">Sulfide:quinone oxidoreductase (SQR)</h3>
             <ol className="refs">
               <li>
                 Brito JA et al. (2009). Structural and functional insights into sulfide:quinone oxidoreductase. <i>Biochemistry</i> 48:5613–5622.{" "}
@@ -586,16 +575,8 @@ export default function Research() {
                 <a href="https://doi.org/10.1002/prot.22665" target="_blank" rel="noreferrer">Article ↗</a>
               </li>
               <li>
-                Gregersen LH, Bryant DA &amp; Frigaard NU (2011). Mechanisms and evolution of oxidative sulfur metabolism in green sulfur bacteria. <i>Frontiers in Microbiology</i> 2:116.{" "}
-                <a href="https://doi.org/10.3389/fmicb.2011.00116" target="_blank" rel="noreferrer">Article ↗</a>
-              </li>
-              <li>
                 Liljeqvist M, Rzhepishevska OI &amp; Dopson M (2013). Gene identification and substrate regulation in <i>Acidithiobacillus ferrivorans</i>. <i>Applied and Environmental Microbiology</i> 79:951–957.{" "}
                 <a href="https://doi.org/10.1128/AEM.02989-12" target="_blank" rel="noreferrer">Article ↗</a>
-              </li>
-              <li>
-                Shuman KE (2016). <i>Metabolic and regulatory properties of sulfide oxidation in Chlorobaculum tepidum.</i> PhD dissertation, University of Delaware (Fig. 1.1).{" "}
-                <a href="https://udspace.udel.edu/server/api/core/bitstreams/99a334f8-47c9-4c4c-93ca-b3ea5b1ea145/content" target="_blank" rel="noreferrer">Dissertation ↗</a>
               </li>
               <li>
                 M-CSA: SQR mechanism and catalytic residues.{" "}
@@ -605,13 +586,13 @@ export default function Research() {
             </ol>
           </div>
           <div className="panel">
-            <h3 id="ncbi-references">NCBI protein records</h3>
-            <p className="muted">Original source sequences for all five organisms in this project.</p>
+            <h3 id="ncbi-references">NCBI protein flatfiles (GenPept)</h3>
+            <p className="muted">Original annotated protein records for all five organisms in this project.</p>
             <ol className="refs">
               {S.map((s) => (
                 <li key={s.id}>
                   <strong>{s.id}</strong> · <i>{s.name}</i><br />
-                  <a href={"https://www.ncbi.nlm.nih.gov/protein/" + s.accession} target="_blank" rel="noreferrer">{s.accession} ↗</a>
+                  <a href={"https://www.ncbi.nlm.nih.gov/protein/" + s.accession + "?report=GenPept"} target="_blank" rel="noreferrer">{s.accession} · Flatfile ↗</a>
                 </li>
               ))}
             </ol>
