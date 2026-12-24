@@ -55,7 +55,7 @@ button.gallery-hero-trigger { padding: 15px 24px; font-size: 15px; }
 .gallery-filters select, .gallery-filters input { width: 100%; min-width: 0; font-size: 13px; }
 .gallery-search { position: relative; display: flex; align-items: center; }
 .gallery-search svg { position: absolute; left: 10px; color: #9d9682; pointer-events: none; }
-.gallery-search input { padding-left: 32px; cursor: text; }
+.gallery-search input[type="search"] { padding-left: 34px; cursor: text; }
 .gallery-resultbar { display: flex; justify-content: space-between; align-items: center; margin: 14px 0; gap: 10px; color: #bab7ac; font-size: 13px; }
 .gallery-resultbar button { font-size: 12px; padding: 6px 10px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
