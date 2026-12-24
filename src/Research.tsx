@@ -2,6 +2,7 @@ import { useState, createContext, useContext } from "react";
 import { S, shared, sample } from "./data";
 import { Molecule } from "./Molecule";
 import Introduction from "./Introduction";
+import Advanced from "./Advanced";
 import { Evidence } from "./Evidence";
 import {
   Workflow,
@@ -65,8 +66,7 @@ export default function Research() {
             Comparative phylogenetic and structural analysis of SQR homologs
           </h3>
           <p>
-            A Type V reference-guided study of sulfide:quinone oxidoreductase in
-            acidophilic bacteria and archaea relevant to biomining.
+            Comparing SQR proteins from five microorganisms that live in acidic environments.
           </p>
           <div className="row">
             <a href="#dataset">Explore the dataset ↗</a>
@@ -77,12 +77,10 @@ export default function Research() {
           <p className="eyebrow">RESEARCH QUESTION</p>
           <h2>How conserved is SQR across acidophilic microorganisms?</h2>
           <p>
-            Microbial sulfur oxidation is relevant to biooxidation of sulfide
-            minerals, a potential pretreatment for refractory gold ores. SQR
-            transfers electrons from sulfide to quinones, linking sulfur
-            metabolism to the respiratory chain. This study compares five
-            candidate SQR sequences against the experimentally characterized
-            Type V enzyme of <i>Acidianus ambivalens</i>.
+            I used bioinformatics tools to compare the SQR protein in five
+            microorganisms. The aim is to see which parts of the protein are
+            similar, where they differ, and how this relates to sulfur metabolism.
+            The study uses a known Type V SQR protein as a reference.
           </p>
         </div>
       </section>
@@ -99,15 +97,16 @@ export default function Research() {
         </div>
         <Dataset choose={choose} />
         <Evidence stage="dataset" selected={pick("dataset").id} />
-        <div className="notice">
-          <strong>Classification note.</strong> The original project proposed
+        <p className="muted">All five sequences match the SQR family. Type V is the reference subtype; not all five have been experimentally confirmed as Type V.</p>
+        <Advanced label="Type V classification and evidence">
+          <p>The original project proposed
           Type V for all five proteins. A01 is a sequence-identical match to the
           characterized reference; B01 has literature support for its exact{" "}
           <i>Acife_2600</i> locus. B02 has species-level Type V literature
           support; A02 and A03 are candidate Type V homologs based on sequence
           and domain evidence. The small within-family tree alone cannot
-          establish subtypes. The title is therefore qualified.
-        </div>
+          establish subtypes. The title is therefore qualified.</p>
+        </Advanced>
         <div className="panel scroll">
           <DatasetTable />
         </div>
@@ -119,8 +118,8 @@ export default function Research() {
             <h2>Sequence analysis</h2>
           </div>
           <p>
-            Local similarity searches and multiple alignment reveal shared and
-            divergent regions.
+            BLAST compares each protein with database sequences. Clustal Omega
+            aligns all five proteins to find similar and different regions.
           </p>
         </div>
         <div className="two">
@@ -131,10 +130,10 @@ export default function Research() {
             </div>
             <Blast s={pick("blast")} />
             <Evidence stage="blast" selected={pick("blast").id} />
-            <p className="muted">
-              BLAST percent identity is local alignment identity, not the same
-              metric as the MSA identity matrix.
-            </p>
+            <p className="muted">Identity shows how much of the aligned region is identical. Query cover shows how much of the query was aligned, and a lower E-value means a more significant match.</p>
+            <Advanced label="Local alignment vs. multiple alignment">
+              <p>BLAST percent identity is local alignment identity, not the same metric as the MSA identity matrix.</p>
+            </Advanced>
           </div>
           <div className="panel">
             <div className="paneltop">
@@ -194,9 +193,7 @@ export default function Research() {
             <Tree />
             <Evidence stage="phylogeny" />
             <p className="muted">
-              Branch lengths from the exported Newick file; displayed as a
-              convenient rooted layout. No outgroup or branch support was
-              supplied.
+              Shorter branches represent smaller sequence distances in this protein tree.
             </p>
           </div>
           <div className="panel">
@@ -207,11 +204,10 @@ export default function Research() {
               moderately similar to these two (62.10% and 58.44%). Cross-domain
               identities are approximately 28–31%.
             </p>
-            <p>
-              This is a protein-family tree, not a species phylogeny. It is
-              compatible with domain-associated sequence divergence but does not
-              resolve the direction of evolution or certify the Type V subtype.
-            </p>
+            <p>This tree compares the SQR proteins, not the evolutionary history of the entire organisms.</p>
+            <Advanced label="Tree method and limitations">
+              <p>Branch lengths come from the exported Newick file, displayed in a convenient rooted layout. No outgroup or branch support was supplied. The tree cannot establish the direction of evolution or confirm Type V membership.</p>
+            </Advanced>
           </div>
         </div>
       </section>
@@ -221,7 +217,7 @@ export default function Research() {
             <p className="eyebrow">EXPASY PROTPARAM</p>
             <h2>Physicochemical properties</h2>
           </div>
-          <p>Sequence-derived properties, not measured enzyme kinetics.</p>
+          <p>ProtParam estimates protein properties from amino acid sequences. These are predictions, not lab measurements.</p>
         </div>
         <div className="panel">
           <div className="paneltop">
@@ -258,8 +254,8 @@ export default function Research() {
             <h2>Functional domain architecture</h2>
           </div>
           <p>
-            All five match the SQR family (IPR052541) and FAD/NAD(P)-binding
-            domain signatures.
+            InterPro identifies protein families and important regions. All five
+            proteins match the SQR family.
           </p>
         </div>
         <div className="panel">
@@ -269,11 +265,10 @@ export default function Research() {
           </div>
           <Domains s={pick("domain")} />
           <Evidence stage="domains" selected={pick("domain").id} />
-          <p className="muted">
-            Predicted domain assignments support family-level annotation; they
-            do not prove catalytic activity, exact cofactor binding, or subtype
-            membership.
-          </p>
+          <p className="muted">Shared domains suggest that the proteins may have similar functions. The result does not prove enzyme activity.</p>
+          <Advanced label="Domain signatures and interpretation">
+            <p>All five match the SQR family (IPR052541) and FAD/NAD(P)-binding domain signatures. The predicted assignments do not prove exact cofactor binding, catalytic activity or subtype membership.</p>
+          </Advanced>
         </div>
       </section>
       <section id="pathway">
@@ -365,9 +360,12 @@ export default function Research() {
           <Track s={pick("secondary")} />
           <Evidence stage="secondary" selected={pick("secondary").id} />
           <p className="muted">
-            Q3 prediction categories; not experimentally assigned secondary
-            structure. Q8 source outputs are available in the exported summary.
+            The prediction shows whether each amino acid is likely to be part of
+            a helix, strand or coil. These structures were not measured experimentally.
           </p>
+          <Advanced label="Secondary structure prediction format">
+            <p>Q3 groups predictions into three structural classes. Q8 source outputs are available in the exported summary.</p>
+          </Advanced>
         </div>
       </section>
       <section id="structure">
@@ -377,8 +375,8 @@ export default function Research() {
             <h2>Three-dimensional structure</h2>
           </div>
           <p>
-            Inspect actual model coordinates and the student's saved functional
-            residue visualizations.
+            SWISS-MODEL predicts the protein shape, and PyMOL helps visualize
+            important amino acids in 3D.
           </p>
         </div>
         <div className="panel">
@@ -393,7 +391,12 @@ export default function Research() {
           </div>
           <div className="viewer-grid">
             <Molecule key={model.id} s={model} />
-            <Info s={model} />
+            <div>
+              <p>Rotate and zoom the predicted protein. Gold shows amino acids shared across all five aligned proteins; other colors mark possible functional sites.</p>
+              <Advanced label="Individual model information">
+                <Info s={model} />
+              </Advanced>
+            </div>
           </div>
           <Evidence stage="structure" selected={model.id} />
           <div className="legend">
@@ -425,27 +428,33 @@ export default function Research() {
             <Evidence stage="residues" selected={model.id} />
           </div>
           <div className="panel">
-            <h3>Reference-guided residue mapping</h3>
-            <Sites s={model} />
-            <p className="muted">
-              Cys129, Cys178, Cys350 and Asp215/Asp353 are mapped from the
-              characterized <i>A. ambivalens</i> reference. Equivalent positions
-              in the remaining proteins are proposed annotations, not
-              experimental validation. FAD itself is not displayed.
-            </p>
-            <Caveat s={model} />
+            <h3>Important amino acids</h3>
+            <p>By comparing sequences with a known SQR protein, I can locate amino acids that may be important for its function. A matching amino acid does not prove that the enzyme works in exactly the same way.</p>
+            <Advanced label="Catalytic residues and FAD-site mapping">
+              <div className="scroll"><Sites s={model} /></div>
+              <p className="muted">
+                Cys129, Cys178, Cys350 and Asp215/Asp353 are mapped from the
+                characterized <i>A. ambivalens</i> reference. Equivalent positions
+                in the remaining proteins are proposed annotations, not
+                experimental validation. FAD itself is not displayed.
+              </p>
+              <Caveat s={model} />
+            </Advanced>
           </div>
         </div>
-        <div className="panel scroll">
-          <h3>Model quality and coordinate coverage</h3>
-          <Models />
-          <p className="muted">
-            GMQE and QMEANDisCo are model quality estimates. A01 and A03 use the
-            3H8L template and have 356 modeled residues per chain (409 residues
-            in each target). Reported template coverage of 1.0 does not mean
-            that all residues have coordinates. The other three models use
-            AlphaFold-derived templates.
-          </p>
+        <div className="panel">
+          <h3>How reliable are the models?</h3>
+          <p>These 3D structures are computer predictions based on reference structures. Some amino acids may not be included in the model. They are not experimentally determined structures of all five proteins.</p>
+          <Advanced label="Model quality scores and coordinate coverage">
+            <div className="scroll"><Models /></div>
+            <p className="muted">
+              GMQE and QMEANDisCo are model quality estimates. A01 and A03 use the
+              3H8L template and have 356 modeled residues per chain (409 residues
+              in each target). Reported template coverage of 1.0 does not mean
+              that all residues have coordinates. The other three models use
+              AlphaFold-derived templates.
+            </p>
+          </Advanced>
         </div>
       </section>
       <section id="restriction">
@@ -484,27 +493,22 @@ export default function Research() {
           <article className="panel">
             <h3>Conservation across domains</h3>
             <p>
-              The multiple alignment has 80 fully identical columns. Conserved
-              cysteine and aspartate positions support a common structural
-              framework and a hypothesis of shared catalytic chemistry.
+              The alignment shows 80 positions that are identical in all five proteins.
+              This suggests that some parts of SQR are important across different organisms.
             </p>
           </article>
           <article className="panel">
-            <h3>Different FAD-site residues</h3>
-            <p>
-              The reference covalent attachment residue Cys129 aligns with Cys
-              in A02/A03, Ser141 in B01 and Thr136 in B02. These substitutions
-              suggest a difference worth investigating, but do not prove
-              alternative FAD attachment or a change in activity.
-            </p>
+            <h3>Differences between proteins</h3>
+            <p>Some amino acids near the potential FAD-binding region differ between organisms. More experiments would be needed to know whether these differences affect the enzyme.</p>
+            <Advanced label="Specific amino acid differences">
+              <p>The reference covalent attachment residue Cys129 aligns with Cys in A02/A03, Ser141 in B01 and Thr136 in B02. These substitutions do not prove alternative FAD attachment or a change in activity.</p>
+            </Advanced>
           </article>
           <article className="panel">
             <h3>Structural limits</h3>
             <p>
-              Model confidence is predicted rather than measured; A01/A03
-              coordinates omit the C-terminal segment. The study does not
-              quantify structural RMSD or experimentally test protein stability,
-              cofactor binding, or catalysis.
+              The protein models and their predicted functions need experimental validation.
+              This project did not measure enzyme activity, stability or gold recovery.
             </p>
           </article>
         </div>
@@ -525,7 +529,11 @@ export default function Research() {
         </div>
         <div className="panel">
           <h3>Data audit &amp; limitations</h3>
+          <p>All analysis is based on the original computational results. Not every tool in the manual was used, and the predictions are not experimental proof.</p>
+          <Advanced label="Detailed data checks and limitations">
           <ul>
+            <li>A01/A03 coordinates omit the C-terminal segment. Structural RMSD was not calculated. Protein stability, cofactor binding and catalysis were not experimentally tested.</li>
+            <li>Conserved cysteine and aspartate positions support a common structural framework and a hypothesis of shared catalytic chemistry.</li>
             <li>
               All five raw protein FASTAs match the saved MSA and secondary
               structure sequences. All five NEBcutter ORFs match their protein
@@ -551,6 +559,7 @@ export default function Research() {
               the classification.
             </li>
           </ul>
+          </Advanced>
         </div>
       </section>
       <section id="references">

@@ -11,9 +11,9 @@ const ORE_STEPS:Step[]=[
  {title:"Accessible gold",caption:"Gold is exposed in the solid residue. A separate downstream recovery process is still required.",start:100}
 ];
 const SQR_STEPS:Step[]=[
- {title:"Substrates enter",caption:"Sulfide (H₂S) is the electron donor; quinone (Q) is the electron acceptor. Both interact with membrane-associated SQR.",start:0},
- {title:"Electron transfer",caption:"SQR oxidizes sulfide. Electrons move through the FAD cofactor toward quinone, linking sulfur metabolism to respiration.",start:43},
- {title:"Products form",caption:"Oxidized sulfur products are formed, and quinone is reduced to quinol (QH₂). The enzyme can repeat its catalytic cycle.",start:100}
+ {title:"Substrates enter",caption:"Sulfide (H₂S) and quinone (Q) interact with the SQR enzyme. Sulfide supplies electrons, and quinone receives them.",start:0},
+ {title:"Electron transfer",caption:"SQR removes electrons from sulfide. FAD helps pass them to quinone.",start:43},
+ {title:"Products form",caption:"Oxidized sulfur products form, and quinone becomes quinol (QH₂). SQR can repeat the reaction.",start:100}
 ];
 const ORE_HOT:Hotspot[]=[
  {id:"gold",label:"Gold · Au",detail:"The valuable metal stays solid throughout biooxidation. The goal is to expose it, not dissolve it.",tone:"#f9cc64"},
