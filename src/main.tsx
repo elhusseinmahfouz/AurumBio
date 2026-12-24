@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import Research from "./Research";
+import { EvidenceLibrary } from "./Evidence";
 import { Molecule } from "./Molecule";
 import Metrics from "./Metrics";
 import { sample } from "./data";
@@ -259,6 +260,7 @@ function Hero() {
             <a href="#dataset">
               <Database /> View Dataset
             </a>
+            <EvidenceLibrary hero />
           </div>
           <div className="project-meta">
             <div className="meta-line">

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Camera, ChevronLeft, ChevronRight, ExternalLink, FileText, X } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, ExternalLink, FileText, X, FolderOpen, Download, Search } from "lucide-react";
 import { S, shared, sample } from "./data";
 import "./evidence.css";
 
@@ -113,4 +113,95 @@ export function Evidence({ stage, selected = "B01" }: {stage:Stage;selected?:str
       </dialog>
     </div>
   );
+}
+
+type GalleryFile = EvidenceFile & { stage: Stage; organism: string };
+const galleryFiles: GalleryFile[] = Array.from(
+  new Map(
+    (Object.keys(stageTitles) as Stage[]).flatMap(stage => {
+      const sharedStage = stage === "msa" || stage === "phylogeny";
+      return (sharedStage ? [S[0]] : S).flatMap(s =>
+        getFiles(stage, s.id)
+          .filter(file => file.kind !== "export" && Boolean(file.url))
+          .map(file => ({
+            ...file,
+            stage,
+            organism: sharedStage ? "shared" : s.id,
+          }))
+      );
+    }).map(file => [file.url, file] as const)
+  ).values()
+);
+const galleryImages = galleryFiles.filter(file => file.kind !== "pdf").length;
+const galleryPdfs = galleryFiles.length - galleryImages;
+const sampleTitle = (id: string) => id === "shared" ? "All five proteins" : id + " · " + sample(id).name;
+
+export function EvidenceLibrary({ hero = false }: { hero?: boolean }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [opened, setOpened] = useState(false);
+  const [stage, setStage] = useState("all");
+  const [organism, setOrganism] = useState("all");
+  const [kind, setKind] = useState("all");
+  const [query, setQuery] = useState("");
+  const filtered = galleryFiles.filter(file =>
+    (stage === "all" || file.stage === stage) &&
+    (organism === "all" || file.organism === organism || file.organism === "shared") &&
+    (kind === "all" || (kind === "pdf" ? file.kind === "pdf" : file.kind !== "pdf")) &&
+    (file.title + " " + stageTitles[file.stage] + " " + sampleTitle(file.organism)).toLowerCase().includes(query.trim().toLowerCase())
+  );
+  function reset() { setStage("all"); setOrganism("all"); setKind("all"); setQuery(""); }
+  function open() {
+    reset();
+    setOpened(true);
+    dialog.current?.showModal();
+  }
+  return <>
+    <button type="button" className={"gallery-trigger" + (hero ? " gallery-hero-trigger" : "")}
+      onClick={open} aria-label="Browse all research evidence">
+      <FolderOpen size={18} /> Research Evidence
+    </button>
+    <dialog ref={dialog} className="evidence-dialog gallery-dialog" aria-label="Research evidence library"
+      onClose={() => setOpened(false)} onClick={e => { if(e.target === e.currentTarget) dialog.current?.close(); }}>
+      {opened && <div className="evidence-shell">
+        <div className="evidence-heading">
+          <div><p className="eyebrow">Original research archive</p><h3>Research evidence library</h3></div>
+          <button type="button" className="evidence-close" aria-label="Close research evidence library" onClick={() => dialog.current?.close()}><X size={22}/></button>
+        </div>
+        <p className="gallery-intro">All original screenshots, image exports, and PDF reports from the analysis, organized by tool and organism. Open any file at full size or download it.</p>
+        <div className="gallery-counts"><span><Camera size={16}/>{galleryImages} images</span><span><FileText size={16}/>{galleryPdfs} PDFs</span></div>
+        <div className="gallery-filters">
+          <label>Analysis step<select aria-label="Filter evidence by analysis step" value={stage} onChange={e => setStage(e.target.value)}>
+            <option value="all">All analysis steps</option>
+            {(Object.keys(stageTitles) as Stage[]).filter(k => galleryFiles.some(f => f.stage === k)).map(k => <option key={k} value={k}>{stageTitles[k]}</option>)}
+          </select></label>
+          <label>Organism<select aria-label="Filter evidence by organism" value={organism} onChange={e => setOrganism(e.target.value)}>
+            <option value="all">All organisms</option>
+            {S.map(s => <option key={s.id} value={s.id}>{s.id} · {s.name}</option>)}
+            <option value="shared">Shared analyses</option>
+          </select></label>
+          <label>File type<select aria-label="Filter evidence by file type" value={kind} onChange={e => setKind(e.target.value)}>
+            <option value="all">All files</option><option value="image">Screenshots &amp; images</option><option value="pdf">PDF reports</option>
+          </select></label>
+          <label>Search <span className="gallery-search"><Search size={16}/><input type="search" aria-label="Search research evidence" placeholder="Find a file…" value={query} onChange={e => setQuery(e.target.value)}/></span></label>
+        </div>
+        <div className="gallery-resultbar"><span role="status">{filtered.length} of {galleryFiles.length} files</span><button type="button" onClick={reset}>Clear filters</button></div>
+        {filtered.length ? <div className="gallery-grid">{filtered.map(file => <article key={file.url} className="gallery-card">
+          <a className="gallery-thumbnail" href={file.url} target="_blank" rel="noreferrer" aria-label={"Open original: " + file.title}>
+            {file.kind === "pdf" ? <div className="gallery-pdf"><FileText size={40}/><span>PDF REPORT</span></div> :
+              <img src={file.url} alt={file.title} loading="lazy" decoding="async" />}
+          </a>
+          <div className="gallery-card-content">
+            <small className="gallery-stage">{stageTitles[file.stage]}</small>
+            <strong>{file.title}</strong>
+            <span className="gallery-organism">{sampleTitle(file.organism)}</span>
+            <div className="gallery-card-actions">
+              <a href={file.url} target="_blank" rel="noreferrer"><ExternalLink size={14}/>Open {file.kind === "pdf" ? "PDF" : "image"}</a>
+              <a href={file.url} download aria-label={"Download " + file.title}><Download size={14}/>Download</a>
+            </div>
+          </div>
+        </article>)}</div> : <div className="notice">No files match these filters. Choose another step, organism, or file type.</div>}
+        <p className="evidence-note">These are the original research records, not recreated screenshots. Shared alignment and tree evidence applies to all five proteins.</p>
+      </div>}
+    </dialog>
+  </>;
 }

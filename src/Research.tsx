@@ -2,7 +2,7 @@ import { useState, createContext, useContext } from "react";
 import { S, shared, sample } from "./data";
 import { Molecule } from "./Molecule";
 import Introduction from "./Introduction";
-import { Evidence } from "./Evidence";
+import { Evidence, EvidenceLibrary } from "./Evidence";
 import {
   Workflow,
   Dataset,
@@ -594,6 +594,8 @@ export default function Research() {
               ))}
             </ol>
             <h3 className="spaced">Original research files</h3>
+            <p className="muted">Browse all screenshots and PDF reports in one place.</p>
+            <EvidenceLibrary />
             <Shared />
             <div className="paneltop">
               <label htmlFor="fileSelect">Dataset files</label>
