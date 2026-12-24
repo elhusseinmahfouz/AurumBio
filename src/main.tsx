@@ -21,6 +21,7 @@ import "./style.css";
 
 const chapters = {
   overview: "Overview",
+  introduction: "Introduction",
   question: "Research question",
   methods: "Methodology",
   dataset: "Dataset",
@@ -148,12 +149,12 @@ function Navigation() {
         ) : (
           <>
             <nav>
-              {[0, 2, 3, 4, 12, 13].map((i) =>
-                i === 4 ? (
+              {[0, 1, 3, 4, 5, 13, 14].map((i) =>
+                i === 5 ? (
                   <button
                     key={i}
                     aria-expanded={open}
-                    className={current >= 4 && current < 12 ? "active" : ""}
+                    className={current >= 5 && current < 13 ? "active" : ""}
                     onClick={() => menu(!open)}
                   >
                     Analysis <ChevronDown />
@@ -162,7 +163,7 @@ function Navigation() {
                   <a
                     key={i}
                     className={
-                      i === current || (current === 1 && !i) ? "active" : ""
+                      i === current || (current === 2 && i === 1) ? "active" : ""
                     }
                     href={"#" + ids[i]}
                     onClick={() => menu(false)}
@@ -250,7 +251,7 @@ function Hero() {
             Relevant to Biomining
           </p>
           <div className="actions">
-            <a className="primary" href="#question">
+            <a className="primary" href="#introduction">
               Explore Research <ArrowRight />
             </a>
             <a href="#dataset">
@@ -302,7 +303,7 @@ function Hero() {
           </div>
           <Molecule hero s={sample("A01")} />
         </div>
-        <a className="down" href="#question">
+        <a className="down" href="#introduction">
           <ArrowDown /> Scroll to explore
         </a>
       </div>

@@ -1,6 +1,7 @@
 import { useState, createContext, useContext } from "react";
 import { S, shared, sample } from "./data";
 import { Molecule } from "./Molecule";
+import Introduction from "./Introduction";
 import {
   Workflow,
   Dataset,
@@ -55,7 +56,8 @@ export default function Research() {
   const [metric, setMetric] = useState(0);
   return (
     <Selection.Provider value={{ pick, set }}>
-      <section className="intro" id="question">
+      <Introduction />
+      <section className="intro research-question" id="question">
         <div className="abstract">
           <p className="eyebrow">Acidophiles · Sulfur metabolism · Biomining</p>
           <h3>
@@ -80,24 +82,6 @@ export default function Research() {
             metabolism to the respiratory chain. This study compares five
             candidate SQR sequences against the experimentally characterized
             Type V enzyme of <i>Acidianus ambivalens</i>.
-          </p>
-        </div>
-        <div className="reaction panel">
-          <p className="eyebrow">SQR REACTION · EC 1.8.5.4</p>
-          <div className="chem">
-            <span>H₂S</span>
-            <span className="chemplus">+</span>
-            <span>Quinone</span>
-          </div>
-          <div className="reactionline">SQR · FAD</div>
-          <div className="chem">
-            <span>S⁰ / polysulfide</span>
-            <span className="chemplus">+</span>
-            <span>Quinol</span>
-          </div>
-          <p className="muted">
-            Simplified biochemical scheme. No gold extraction or activity
-            measurement was performed.
           </p>
         </div>
       </section>
