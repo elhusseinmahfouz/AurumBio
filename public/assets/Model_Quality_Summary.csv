@@ -1,0 +1,6 @@
+sample,accession,template,method,GMQE,sequence_identity_percent,reported_coverage,QMEANDisCo_global,QMEANDisCo_error,oligo_state,target_length,coordinate_residues_by_chain,status
+"B01","AEM48682.1","G0JQP3.1.A","AlphaFold v2","0.9406666746769828","100","1","Not provided","Not provided","monomer","435","A:435","COMPLETED"
+"B02","AIA55076.1","A0A1E7YP95.1.A","AlphaFold v2","0.9515581471282383","100","1","Not provided","Not provided","monomer","430","A:430","COMPLETED"
+"A01","WP_152939632.1","3h8l.1.A","X-RAY DIFFRACTION","0.9126177124108232","99.75550079345703","1","0.920817460424231","0.053","homo-dimer","409","A:356;B:356","COMPLETED"
+"A02","AGO60934.1","A0A0Q0VQ24.1.A","AlphaFold v2","0.95771290539535","85.64476776123047","1","Not provided","Not provided","monomer","411","A:411","COMPLETED"
+"A03","BAB67593.1","3h8l.1.A","X-RAY DIFFRACTION","0.8864734587718768","80.6845932006836","1","0.8931386920115925","0.053","homo-dimer","409","A:356;B:356","COMPLETED"

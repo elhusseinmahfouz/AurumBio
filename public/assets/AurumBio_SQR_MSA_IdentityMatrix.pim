@@ -1,0 +1,11 @@
+#
+#
+#  Percent Identity  Matrix - created by Clustal2.1 
+#
+#
+
+     1: B01_A_ferrivorans  100.00   80.00   30.15   27.59   30.05
+     2: B02_A_caldus        80.00  100.00   29.66   28.08   30.54
+     3: A02_F_acidarmanus   30.15   29.66  100.00   62.10   58.44
+     4: A01_A_ambivalens    27.59   28.08   62.10  100.00   80.44
+     5: A03_S_tokodaii      30.05   30.54   58.44   80.44  100.00

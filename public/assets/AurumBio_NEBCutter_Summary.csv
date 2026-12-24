@@ -1,0 +1,6 @@
+"Dataset","Organism","DNA_bp","GC_percent","AT_percent","Protein_aa","NEB_enzymes","Zero_cutters","Single_site_enzymes","Source"
+"B01","Acidithiobacillus ferrivorans","1308","55","45","435","250","114","56","https://nc3.neb.com/NEBcutter/prj/pMxymQQ0xST-cm3r4_B01_SQR_NEBcutter"
+"B02","Acidithiobacillus caldus","1293","60","40","430","250","99","52","https://nc3.neb.com/NEBcutter/prj/pLmRH2BHXcN-3sp1Y_B02_SQR_NEBcutter"
+"A01","Acidianus ambivalens","1230","39","61","409","250","143","60","https://nc3.neb.com/NEBcutter/prj/pwwGVjbWssN-839TP_A01_SQR_NEBcutter"
+"A02","Ferroplasma acidarmanus","1236","41","59","411","250","138","51","https://nc3.neb.com/NEBcutter/prj/py69CFdn13c-k3N7g_A02_SQR_NEBcutter"
+"A03","Sulfurisphaera tokodaii","1230","37","63","409","250","163","39","https://nc3.neb.com/NEBcutter/prj/phB8rYH204J-tR1j3_A03_SQR_NEBcutter"

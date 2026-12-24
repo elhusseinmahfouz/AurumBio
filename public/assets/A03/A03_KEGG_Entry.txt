@@ -1,0 +1,52 @@
+ENTRY       STK_24850         CDS       T00062
+NAME        (GenBank) putative sulfide--quinone oxidoreductase
+ORTHOLOGY   K17218  sulfide:quinone oxidoreductase [EC:1.8.5.4]
+ORGANISM    sto  Sulfurisphaera tokodaii
+PATHWAY     sto00920  Sulfur metabolism
+            sto01120  Microbial metabolism in diverse environments
+BRITE       KEGG Orthology (KO) [BR:sto00001]
+             09100 Metabolism
+              09102 Energy metabolism
+               00920 Sulfur metabolism
+                STK_24850
+            Enzymes [BR:sto01000]
+             1. Oxidoreductases
+              1.8  Acting on a sulfur group of donors
+               1.8.5  With a quinone or similar compound as acceptor
+                1.8.5.4  bacterial sulfide:quinone reductase
+                 STK_24850
+POSITION    2487424..2488653
+MOTIF       Pfam: Pyr_redox_2 Pyr_redox_3 DAO Pyr_redox Amino_oxidase OB_RNR_2nd
+DBLINKS     NCBI-ProteinID: BAB67593
+            UniProt: Q96XN4
+AASEQ       409
+            MPKVLVLGARFGGLTAAYTLKRLVGKAADIKVINNSRFTYFRPALPHVSVNYMDVEQLKI
+            DLAQALPEKGIQFQEGTVLKIDAKNNKVVYRKPDGSETEEEYDYVIVAIGAHLATELVKG
+            WDQYGYSVCEPEYAVKTRERLMNWQGGNIAIGSGFFYQGHNPAPNVPKNFVPNADAACEG
+            PVFEMSLMLSGYFKKKGVWNKTKITVFSPGEYLSDLSPASRKTVAEIYKSMGIELVHNFK
+            IKEIREHEIVSEDGKTIPSDLTILIPPYTGNPALKNSTPDLVDDGGFIPTDLNMVSIKYD
+            NVYAVGDANSLTVPKLGYLAVQTGRIAAQHLARRLGFNVKIDKYYPTIVCVADNPYENFA
+            IAVKDDTWYGGSVSEAIPSTANHLKKELFTKYFLWTKGDMALEKFLASW
+NTSEQ       1230
+            atgccaaaagttttagttttaggtgcaaggtttggaggtttaacagcagcatatacatta
+            aaaagattagttggaaaggctgcagacattaaagtaataaataatagtagatttacttat
+            tttagaccagcattacctcacgtatcagttaactacatggacgttgaacaactaaaaatt
+            gatttagcacaagcattaccagaaaagggtattcaatttcaagaaggcactgtacttaag
+            atagacgctaaaaataataaagtagtctatagaaaacctgatggttcagagacagaagaa
+            gaatacgactatgttattgttgccataggtgcacatttagctactgaattggttaaaggt
+            tgggatcaatatggttatagtgtatgtgagccagaatatgctgtaaaaacgagggagaga
+            ttaatgaactggcaaggtggtaatatagcaataggatctggattcttttatcagggacac
+            aatccagctccaaatgttccaaagaactttgtccctaacgcagatgcagcgtgtgaagga
+            ccagtatttgaaatgagtctaatgttgtctgggtattttaagaagaaaggagtatggaat
+            aagactaaaattactgtattctctccaggtgaatacttatcagacctatcaccagcatca
+            agaaagaccgtagctgaaatttacaagagtatgggtattgaactagttcacaatttcaag
+            attaaggagattagagagcatgaaattgtaagtgaggacggaaagacaattccttctgac
+            ttaacgatattaattccgccatatactggaaatccagcactaaagaattcaactccagat
+            ctagtcgatgatggcggtttcatacctacagatttaaacatggtctctattaaatacgat
+            aatgtatatgcagttggtgatgccaactccttaacagttccaaagctaggttacttagca
+            gttcaaactggaagaatcgctgcacaacatctagctaggagattagggttcaacgtaaag
+            attgacaaatattatccaacaattgtatgtgtagcagataacccatatgaaaactttgct
+            attgcagttaaagatgatacatggtatggtggaagtgtaagtgaagcaataccttcaact
+            gcaaaccacttaaagaaggaattattcacaaaatacttcctatggactaaaggagatatg
+            gcattggagaagttcttagcgagctggtga
+///
