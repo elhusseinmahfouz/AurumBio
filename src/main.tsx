@@ -90,6 +90,7 @@ function Navigation() {
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (document.querySelector(".evidence-dialog[open]")) return;
+      if ((e.target as HTMLElement)?.closest?.(".reaction-studio") && e.key !== "Escape") return;
       if (e.key === "Escape") {
         menu(false);
         if (
