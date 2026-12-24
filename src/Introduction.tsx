@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import ReactionStudio from "./ReactionStudio";
-import Advanced from "./Advanced";
 import "./introduction.css";
 
 export default function Introduction() {
@@ -34,16 +33,13 @@ export default function Introduction() {
       <div className="intro-block">
         <p className="eyebrow">03 · The enzyme</p>
         <h3>What is SQR?</h3>
-        <p>Sulfide:quinone oxidoreductase (SQR) is an enzyme involved in sulfur metabolism. It helps microorganisms oxidize sulfide and passes electrons to quinone, a molecule that carries electrons.</p>
-        <Advanced label="Enzyme classification and reaction mechanism">
+        <p>Sulfide:quinone oxidoreductase (SQR) is an enzyme involved in sulfur metabolism. It oxidizes sulfide and transfers electrons to quinone through its FAD cofactor.</p>
         <dl className="sqr-facts">
           <div><dt>Enzyme class</dt><dd>Oxidoreductase</dd></div>
           <div><dt>EC number</dt><dd>1.8.5.4</dd></div>
           <div><dt>Cofactor</dt><dd>FAD</dd></div>
           <div><dt>Metabolic pathway</dt><dd>Sulfur metabolism</dd></div>
         </dl>
-        <p>FAD is a helper molecule (cofactor) within SQR. It helps transfer electrons from sulfide to quinone. Quinone is reduced to quinol, and oxidized sulfur products are formed.</p>
-        </Advanced>
         <ReactionStudio mode="sqr" />
         <p className="diagram-note">SQR acts on sulfide; it does not directly dissolve gold or oxidize an entire ore. <a href="https://doi.org/10.1021/bi9003827" target="_blank" rel="noreferrer">SQR structure and function ↗</a> · <a href="https://enzyme.expasy.org/EC/1.8.5.4" target="_blank" rel="noreferrer">EC 1.8.5.4 ↗</a></p>
       </div>
