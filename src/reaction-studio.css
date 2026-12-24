@@ -80,3 +80,19 @@
  .studio-speed{margin-left:0}
  .studio-step-copy,.studio-inspect{min-height:0;padding:12px}
 }
+/* In a constrained full-screen viewport keep the scene intact, rather than
+   letting the implicit grid track shrink and clip the molecular diagram. */
+.reaction-studio{grid-auto-rows:max-content}
+.reaction-studio:fullscreen,.reaction-studio.studio-expanded{
+ padding:clamp(12px,1.4vw,22px);gap:9px;grid-auto-rows:max-content;
+}
+.reaction-studio:fullscreen .studio-svg,.reaction-studio.studio-expanded .studio-svg{
+ height:min(41dvh,510px);max-height:none;min-height:0;width:100%;
+}
+.reaction-studio:fullscreen .studio-scene-footer,.reaction-studio.studio-expanded .studio-scene-footer{padding:6px 12px}
+.reaction-studio:fullscreen .studio-stage-nav button,.reaction-studio.studio-expanded .studio-stage-nav button{min-height:42px;padding:8px 12px}
+.reaction-studio:fullscreen .studio-step-copy,.reaction-studio:fullscreen .studio-inspect,.reaction-studio.studio-expanded .studio-step-copy,.reaction-studio.studio-expanded .studio-inspect{min-height:0;padding:12px}
+.reaction-studio:fullscreen .studio-equation,.reaction-studio.studio-expanded .studio-equation{padding:8px 12px}
+@media(max-width:760px){
+ .reaction-studio:fullscreen .studio-svg,.reaction-studio.studio-expanded .studio-svg{height:auto;max-height:none;min-height:0}
+}
