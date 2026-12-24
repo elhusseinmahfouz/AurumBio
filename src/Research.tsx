@@ -556,82 +556,87 @@ export default function Research() {
       <section id="references">
         <div className="section-head">
           <div>
-            <p className="eyebrow">PROVENANCE</p>
+            <p className="eyebrow">REFERENCES</p>
             <h2>References &amp; research files</h2>
           </div>
-          <p>Literature and original analysis outputs for review.</p>
+          <p>Scientific background and original NCBI records for the five proteins.</p>
         </div>
         <div className="two">
           <div className="panel">
-            <h3>Scientific literature</h3>
+            <h3 id="biooxidation-references">Biooxidation &amp; biomining</h3>
             <ol className="refs">
               <li>
-                Brito JA et al. (2009). Structural and functional insights into
-                sulfide:quinone oxidoreductase. <i>Biochemistry</i> 48,
-                5613–5622. <a href="https://doi.org/10.1021/bi9003827">DOI</a> ·{" "}
-                <a href="https://www.rcsb.org/structure/3H8L">PDB 3H8L</a>
+                Rawlings DE (2005). Characteristics and adaptability of iron- and sulfur-oxidizing microorganisms used for the recovery of metals from minerals and their concentrates. <i>Microbial Cell Factories</i> 4:13.{" "}
+                <a href="https://doi.org/10.1186/1475-2859-4-13" target="_blank" rel="noreferrer">Article ↗</a>
               </li>
               <li>
-                Gregersen LH, Bryant DA, Frigaard NU (2011). Mechanisms and
-                evolution of oxidative sulfur metabolism in green sulfur
-                bacteria. <i>Frontiers in Microbiology</i> 2:116.{" "}
-                <a href="https://doi.org/10.3389/fmicb.2011.00116">DOI</a>
+                Roberto FF &amp; Schippers A (2022). Progress in bioleaching: part B, applications of microbial processes by the minerals industries. <i>Applied Microbiology and Biotechnology</i> 106:5913–5928.{" "}
+                <a href="https://doi.org/10.1007/s00253-022-12085-9" target="_blank" rel="noreferrer">Article ↗</a>
+              </li>
+            </ol>
+            <h3 className="spaced" id="sqr-references">Sulfide:quinone oxidoreductase (SQR)</h3>
+            <ol className="refs">
+              <li>
+                Brito JA et al. (2009). Structural and functional insights into sulfide:quinone oxidoreductase. <i>Biochemistry</i> 48:5613–5622.{" "}
+                <a href="https://doi.org/10.1021/bi9003827" target="_blank" rel="noreferrer">Article ↗</a> ·{" "}
+                <a href="https://www.rcsb.org/structure/3H8L" target="_blank" rel="noreferrer">PDB 3H8L ↗</a>
               </li>
               <li>
-                Gene identification and substrate regulation in{" "}
-                <i>Acidithiobacillus ferrivorans</i> (2013).{" "}
-                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3568537/">
-                  Open article
-                </a>
+                Marcia M et al. (2010). A new structure-based classification of sulfide:quinone oxidoreductases. <i>Proteins</i> 78:1073–1083.{" "}
+                <a href="https://doi.org/10.1002/prot.22665" target="_blank" rel="noreferrer">Article ↗</a>
               </li>
               <li>
-                Shuman KE (2016).{" "}
-                <i>
-                  Metabolic and regulatory properties of sulfide oxidation in
-                  Chlorobaculum tepidum.
-                </i>{" "}
-                PhD dissertation, University of Delaware. Supplied source PDF,
-                p. 47.
+                Gregersen LH, Bryant DA &amp; Frigaard NU (2011). Mechanisms and evolution of oxidative sulfur metabolism in green sulfur bacteria. <i>Frontiers in Microbiology</i> 2:116.{" "}
+                <a href="https://doi.org/10.3389/fmicb.2011.00116" target="_blank" rel="noreferrer">Article ↗</a>
               </li>
               <li>
-                M-CSA. Sulfide:quinone oxidoreductase mechanism and catalytic
-                residues.{" "}
-                <a href="https://www.ebi.ac.uk/thornton-srv/m-csa/entry/320/">
-                  Entry 320
-                </a>
+                Liljeqvist M, Rzhepishevska OI &amp; Dopson M (2013). Gene identification and substrate regulation in <i>Acidithiobacillus ferrivorans</i>. <i>Applied and Environmental Microbiology</i> 79:951–957.{" "}
+                <a href="https://doi.org/10.1128/AEM.02989-12" target="_blank" rel="noreferrer">Article ↗</a>
               </li>
               <li>
-                NCBI protein record{" "}
-                <a href="https://www.ncbi.nlm.nih.gov/protein/AEM48682.1">
-                  AEM48682.1
-                </a>{" "}
-                (Acife_2600).
+                Shuman KE (2016). <i>Metabolic and regulatory properties of sulfide oxidation in Chlorobaculum tepidum.</i> PhD dissertation, University of Delaware (Fig. 1.1).{" "}
+                <a href="https://udspace.udel.edu/server/api/core/bitstreams/99a334f8-47c9-4c4c-93ca-b3ea5b1ea145/content" target="_blank" rel="noreferrer">Dissertation ↗</a>
+              </li>
+              <li>
+                M-CSA: SQR mechanism and catalytic residues.{" "}
+                <a href="https://www.ebi.ac.uk/thornton-srv/m-csa/entry/320/" target="_blank" rel="noreferrer">Entry 320 ↗</a> ·{" "}
+                <a href="https://enzyme.expasy.org/EC/1.8.5.4" target="_blank" rel="noreferrer">EC 1.8.5.4 ↗</a>
               </li>
             </ol>
           </div>
           <div className="panel">
-            <h3>Analysis tools</h3>
-            <div className="tools-list">
-              <a href="https://www.ncbi.nlm.nih.gov/">NCBI</a>
-              <a href="https://blast.ncbi.nlm.nih.gov/">BLAST</a>
-              <a href="https://www.ebi.ac.uk/jdispatcher/msa/clustalo">
-                Clustal Omega
-              </a>
-              <a href="https://web.expasy.org/protparam/">ProtParam</a>
-              <a href="https://www.ebi.ac.uk/interpro/">InterPro</a>
-              <a href="https://www.kegg.jp/">KEGG</a>
-              <a href="https://swissmodel.expasy.org/">SWISS-MODEL</a>
-              <a href="https://pymol.org/">PyMOL</a>
-              <a href="https://nc3.neb.com/NEBcutter/">NEBcutter</a>
-              <a href="https://www.novoprolabs.com/">NovoPro ProtSS</a>
-            </div>
-            <h3 className="spaced">Results library</h3>
+            <h3 id="ncbi-references">NCBI protein records</h3>
+            <p className="muted">Original source sequences for all five organisms in this project.</p>
+            <ol className="refs">
+              {S.map((s) => (
+                <li key={s.id}>
+                  <strong>{s.id}</strong> · <i>{s.name}</i><br />
+                  <a href={"https://www.ncbi.nlm.nih.gov/protein/" + s.accession} target="_blank" rel="noreferrer">{s.accession} ↗</a>
+                </li>
+              ))}
+            </ol>
+            <h3 className="spaced">Original research files</h3>
             <Shared />
             <div className="paneltop">
               <label htmlFor="fileSelect">Dataset files</label>
               <Picker id="file" />
             </div>
             <Files s={pick("file")} />
+            <details className="spaced">
+              <summary>Analysis tool links</summary>
+              <div className="tools-list">
+                <a href="https://www.ncbi.nlm.nih.gov/">NCBI</a>
+                <a href="https://blast.ncbi.nlm.nih.gov/">BLAST</a>
+                <a href="https://www.ebi.ac.uk/jdispatcher/msa/clustalo">Clustal Omega</a>
+                <a href="https://web.expasy.org/protparam/">ProtParam</a>
+                <a href="https://www.ebi.ac.uk/interpro/">InterPro</a>
+                <a href="https://www.kegg.jp/">KEGG</a>
+                <a href="https://swissmodel.expasy.org/">SWISS-MODEL</a>
+                <a href="https://pymol.org/">PyMOL</a>
+                <a href="https://nc3.neb.com/NEBcutter/">NEBcutter</a>
+                <a href="https://services.novoprolabs.com/tools/secondary-structure-prediction">NovoPro ProtSS</a>
+              </div>
+            </details>
           </div>
         </div>
       </section>
