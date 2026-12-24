@@ -89,6 +89,7 @@ function Navigation() {
   }, []);
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      if (document.querySelector(".evidence-dialog[open]")) return;
       if (e.key === "Escape") {
         menu(false);
         if (

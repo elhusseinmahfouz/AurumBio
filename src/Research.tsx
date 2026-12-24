@@ -2,6 +2,7 @@ import { useState, createContext, useContext } from "react";
 import { S, shared, sample } from "./data";
 import { Molecule } from "./Molecule";
 import Introduction from "./Introduction";
+import { Evidence } from "./Evidence";
 import {
   Workflow,
   Dataset,
@@ -97,6 +98,7 @@ export default function Research() {
           </p>
         </div>
         <Dataset choose={choose} />
+        <Evidence stage="dataset" selected={pick("dataset").id} />
         <div className="notice">
           <strong>Classification note.</strong> The original project proposed
           Type V for all five proteins. A01 is a sequence-identical match to the
@@ -128,6 +130,7 @@ export default function Research() {
               <Picker id="blast" />
             </div>
             <Blast s={pick("blast")} />
+            <Evidence stage="blast" selected={pick("blast").id} />
             <p className="muted">
               BLAST percent identity is local alignment identity, not the same
               metric as the MSA identity matrix.
@@ -165,6 +168,7 @@ export default function Research() {
             </a>
           </div>
           <Alignment />
+          <Evidence stage="msa" />
           <p className="muted">
             Gold = identical amino acid in all five aligned sequences. Dashes
             indicate alignment gaps.
@@ -188,6 +192,7 @@ export default function Research() {
               </a>
             </div>
             <Tree />
+            <Evidence stage="phylogeny" />
             <p className="muted">
               Branch lengths from the exported Newick file; displayed as a
               convenient rooted layout. No outgroup or branch support was
@@ -234,6 +239,7 @@ export default function Research() {
             </select>
           </div>
           <Properties index={metric} />
+          <Evidence stage="properties" />
           <div className="scroll">
             <PropertyTable />
           </div>
@@ -262,6 +268,7 @@ export default function Research() {
             <Picker id="domain" />
           </div>
           <Domains s={pick("domain")} />
+          <Evidence stage="domains" selected={pick("domain").id} />
           <p className="muted">
             Predicted domain assignments support family-level annotation; they
             do not prove catalytic activity, exact cofactor binding, or subtype
@@ -287,6 +294,7 @@ export default function Research() {
               <Picker id="path" />
             </div>
             <Pathway s={pick("path")} />
+            <Evidence stage="pathway" selected={pick("path").id} />
           </div>
           <div className="panel">
             <h3>Biomining relevance</h3>
@@ -355,6 +363,7 @@ export default function Research() {
             <Picker id="secondary" />
           </div>
           <Track s={pick("secondary")} />
+          <Evidence stage="secondary" selected={pick("secondary").id} />
           <p className="muted">
             Q3 prediction categories; not experimentally assigned secondary
             structure. Q8 source outputs are available in the exported summary.
@@ -386,6 +395,7 @@ export default function Research() {
             <Molecule key={model.id} s={model} />
             <Info s={model} />
           </div>
+          <Evidence stage="structure" selected={model.id} />
           <div className="legend">
             <span>
               <i style={{ background: "#d5ad48" }}></i>Conserved
@@ -412,6 +422,7 @@ export default function Research() {
               alt="Original PyMOL visualization"
             />
             <Files s={model} keys="pymol session pdb modelReport" />
+            <Evidence stage="residues" selected={model.id} />
           </div>
           <div className="panel">
             <h3>Reference-guided residue mapping</h3>
@@ -451,6 +462,7 @@ export default function Research() {
             <Picker id="restriction" />
           </div>
           <Restriction s={pick("restriction")} />
+          <Evidence stage="restriction" selected={pick("restriction").id} />
           <div className="scroll">
             <Restrictions />
           </div>
