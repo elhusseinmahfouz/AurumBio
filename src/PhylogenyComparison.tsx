@@ -29,23 +29,19 @@ export default function PhylogenyComparison() {
       </div>
       <div className="two phylo-trees">
         <div className="panel">
-          <p className="eyebrow"><GitBranch size={14} /> PROTEIN LEVEL</p>
           <div className="paneltop">
-            <h3>SQR amino acid tree</h3>
+            <h3><GitBranch size={19} /> Protein Level</h3>
             <a href={shared.tree} download className="textlink">Newick file</a>
           </div>
-          <div className="phylo-method-label">Original Clustal Omega protein tree</div>
           <Tree />
           <Evidence stage="phylogeny" />
           <p className="muted">Original tree exported from Clustal Omega using the 438-column protein alignment. A01–A03 and B01–B02 are the closest protein pairs.</p>
         </div>
         <div className="panel">
-          <p className="eyebrow"><Dna size={14} /> DNA LEVEL · NEW ANALYSIS</p>
           <div className="paneltop">
-            <h3>SQR coding DNA (CDS) tree</h3>
+            <h3><Dna size={19} /> DNA Level</h3>
             <a href={asset + "SQR_CDS_ClustalOmega.phylotree"} download className="textlink">Newick file</a>
           </div>
-          <div className="phylo-method-label">Clustal Omega · DNA sequence type</div>
           <Tree newick={cdsTree} level="dna" dnaSamples={comparison.samples} />
           <Evidence stage="phylogeny-dna" />
           <div className="links phylo-downloads">
