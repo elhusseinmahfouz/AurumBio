@@ -44,10 +44,6 @@ export default function PhylogenyComparison() {
           </div>
           <Tree newick={cdsTree} level="dna" dnaSamples={comparison.samples} />
           <Evidence stage="phylogeny-dna" />
-          <div className="links phylo-downloads">
-            <a href={asset + "SQR_CDS_coding_strand.fasta"} download><Download size={14} /> CDS FASTA</a>
-            <a href={asset + "SQR_CDS_ClustalOmega.aln"} download><Download size={14} /> Clustal Omega alignment</a>
-          </div>
           <p className="muted">The same five coding DNA sequences were aligned directly with Clustal Omega. The interactive tree uses its exported phylogenetic Newick result.</p>
         </div>
       </div>
