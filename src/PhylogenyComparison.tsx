@@ -34,7 +34,6 @@ export default function PhylogenyComparison() {
           </div>
           <Tree />
           <Evidence stage="phylogeny" />
-          <p className="muted">Original tree exported from Clustal Omega using the 438-column protein alignment. A01–A03 and B01–B02 are the closest protein pairs.</p>
         </div>
         <div className="panel">
           <div className="paneltop">
@@ -43,7 +42,6 @@ export default function PhylogenyComparison() {
           </div>
           <Tree newick={cdsTree} level="dna" dnaSamples={comparison.samples} />
           <Evidence stage="phylogeny-dna" />
-          <p className="muted">The same five coding DNA sequences were aligned directly with Clustal Omega. The interactive tree uses its exported phylogenetic Newick result.</p>
         </div>
       </div>
       <div className="panel phylo-comparison">

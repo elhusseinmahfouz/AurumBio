@@ -505,7 +505,6 @@ export function Figure({ src, alt }) {
   );
 }
 export function Tree({ newick = tree, level = "protein", dnaSamples = {} }: { newick?: string; level?: "protein" | "dna"; dnaSamples?: Record<string, { dnaAccession: string; cdsLength: number; strand: string }> } = {}) {
-  const [id, set] = useState("");
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
   const [tip, setTip] = useState<{
     key: string;
@@ -624,14 +623,6 @@ export function Tree({ newick = tree, level = "protein", dnaSamples = {} }: { ne
     return (
       <g
         transform={"translate(" + X(n) + " " + n.y + ")"}
-        tabIndex={0}
-        role="button"
-        onFocus={() => set(s.id)}
-        onClick={() => set(s.id)}
-        onMouseEnter={() => set(s.id)}
-        onKeyDown={(e) => {
-          if (["Enter", " "].includes(e.key)) set(s.id);
-        }}
       >
         <title>
           {s.name} · {level === "dna" ? dnaSamples[s.id]?.dnaAccession : s.accession}
@@ -646,7 +637,6 @@ export function Tree({ newick = tree, level = "protein", dnaSamples = {} }: { ne
       </g>
     );
   }
-  const s = sample(id);
   return (
     <>
       <Zoom>
@@ -674,17 +664,7 @@ export function Tree({ newick = tree, level = "protein", dnaSamples = {} }: { ne
           )}
         </svg>
       </Zoom>
-      <div className="notice">
-        {s ? (
-          <>
-            {s.id} · <i>{s.name}</i> · {level === "dna" && dnaSamples[s.id] ? (
-              <>{dnaSamples[s.id].dnaAccession} · {dnaSamples[s.id].cdsLength} nt (including stop) · coding strand {dnaSamples[s.id].strand}</>
-            ) : <>{s.accession} · {s.sequence.length} aa · {classification[s.id]}</>}
-          </>
-        ) : (
-          level === "dna" ? "Select an organism to inspect its CDS." : "Select a terminal label to inspect a protein."
-        )}
-      </div>
+
     </>
   );
 }
