@@ -70,7 +70,6 @@ export default function PhylogenyComparison() {
             <li>Synonymous mutations may change the mRNA sequence without affecting the protein sequence.</li>
             <li>Protein-based phylogenetic analysis reduces the effect of these mutations and can provide more reliable evolutionary relationships between distantly related organisms, particularly when comparing protein-coding genes.</li>
           </ul>
-          <a className="textlink" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10627555/" target="_blank" rel="noreferrer">DNA vs. protein phylogenies ↗</a>
         </article>
         <article className="panel">
           <p className="eyebrow">WHY DNA FOR 16S rRNA?</p>
@@ -82,7 +81,6 @@ export default function PhylogenyComparison() {
             <li>16S rRNA is a non-coding RNA that is not translated into a protein.</li>
             <li>Therefore, its phylogenetic analysis is performed at the nucleotide level rather than the protein level.</li>
           </ul>
-          <a className="textlink" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7484979/" target="_blank" rel="noreferrer">16S rRNA gene sequencing ↗</a>
         </article>
       </div>
     </section>
