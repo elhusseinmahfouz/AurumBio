@@ -116,7 +116,7 @@ const stages = [
   ],
   [
     "phylogeny",
-    "Clustal Omega / Biopython",
+    "Clustal Omega",
     "Explore relationships",
     "Aligned proteins and CDS → Newick distance trees",
   ],
