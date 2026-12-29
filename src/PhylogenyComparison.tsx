@@ -63,12 +63,12 @@ export default function PhylogenyComparison() {
       <div className="two phylo-explain">
         <article className="panel">
           <p className="eyebrow">WHY PROTEIN FOR SQR?</p>
-          <h3><GitBranch size={19} /> Why do we construct phylogenetic trees at the protein level rather than the mRNA level?</h3>
+          <h3><GitBranch size={19} /> Why do we construct phylogenetic trees at the protein level rather than the DNA level?</h3>
           <ul>
-            <li>Protein sequences are often more conserved than mRNA sequences throughout evolution.</li>
+            <li>Protein sequences are often more conserved than DNA sequences throughout evolution.</li>
             <li>Due to the degeneracy of the genetic code, different codons can encode the same amino acid.</li>
-            <li>Synonymous mutations may change the mRNA sequence without affecting the protein sequence.</li>
-            <li>Protein-based phylogenetic analysis reduces the effect of these mutations and can provide more reliable evolutionary relationships between distantly related organisms, particularly when comparing protein-coding genes.</li>
+            <li>Therefore, synonymous mutations may change the DNA sequence without affecting the protein sequence.</li>
+            <li>Protein-based phylogenetic analysis reduces the effect of these mutations and provides more reliable evolutionary relationships between distantly related organisms, particularly when comparing protein-coding genes.</li>
           </ul>
         </article>
         <article className="panel">
@@ -77,9 +77,8 @@ export default function PhylogenyComparison() {
           <ul>
             <li>The 16S rRNA gene is present in bacteria and archaea and contains both conserved and variable regions.</li>
             <li>The conserved regions allow comparison between different organisms, while the variable regions help distinguish between species.</li>
-            <li>DNA is more stable than RNA and can be extracted and amplified using PCR without reverse transcription.</li>
-            <li>16S rRNA is a non-coding RNA that is not translated into a protein.</li>
-            <li>Therefore, its phylogenetic analysis is performed at the nucleotide level rather than the protein level.</li>
+            <li>DNA is used because it is more stable than RNA, easier to extract and amplify using PCR, and does not require reverse transcription.</li>
+            <li>Moreover, 16S rRNA is a non-coding RNA that is not translated into a protein; therefore, its phylogenetic analysis is performed at the nucleotide level rather than the protein level.</li>
           </ul>
         </article>
       </div>
