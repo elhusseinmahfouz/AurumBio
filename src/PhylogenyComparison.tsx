@@ -63,26 +63,25 @@ export default function PhylogenyComparison() {
       <div className="two phylo-explain">
         <article className="panel">
           <p className="eyebrow">WHY PROTEIN FOR SQR?</p>
-          <h3><GitBranch size={19} /> Compare the enzyme itself</h3>
+          <h3><GitBranch size={19} /> Why do we construct phylogenetic trees at the protein level rather than the mRNA level?</h3>
           <ul>
-            <li>SQR is an enzyme encoded by a protein-coding gene. Its amino acid sequence is directly related to its structure, catalytic residues and function.</li>
-            <li>Several DNA codons can encode the same amino acid. For example, GTT and GTC both encode valine.</li>
-            <li>Protein sequences can make conserved regions easier to recognize across distant bacteria and archaea, while synonymous DNA changes and repeated substitutions can obscure some of that signal.</li>
-            <li>DNA still matters: it retains synonymous variation and may distinguish closely related strains that have nearly identical proteins.</li>
+            <li>Protein sequences are often more conserved than mRNA sequences throughout evolution.</li>
+            <li>Due to the degeneracy of the genetic code, different codons can encode the same amino acid.</li>
+            <li>Synonymous mutations may change the mRNA sequence without affecting the protein sequence.</li>
+            <li>Protein-based phylogenetic analysis reduces the effect of these mutations and can provide more reliable evolutionary relationships between distantly related organisms, particularly when comparing protein-coding genes.</li>
           </ul>
-          <p className="notice">For this project, protein is the main comparison because the question is about SQR conservation, not because DNA is always less accurate.</p>
           <a className="textlink" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10627555/" target="_blank" rel="noreferrer">DNA vs. protein phylogenies ↗</a>
         </article>
         <article className="panel">
           <p className="eyebrow">WHY DNA FOR 16S rRNA?</p>
-          <h3><Microscope size={19} /> Compare a ribosomal RNA marker</h3>
+          <h3><Microscope size={19} /> Why do we use DNA for 16S rRNA phylogenetic analysis?</h3>
           <ul>
-            <li>The 16S rRNA gene encodes functional RNA in the small ribosomal subunit, not a protein. There is no corresponding amino acid sequence to translate and compare.</li>
-            <li>It occurs in bacteria and archaea. Conserved regions support alignment, while variable regions distinguish many microbial lineages.</li>
-            <li>Its DNA sequence is commonly used for identification and taxonomic relationships, rather than the conservation of one specific enzyme.</li>
-            <li>16S does not always separate closely related species; a multilocus or genome-based analysis may provide more resolution.</li>
+            <li>The 16S rRNA gene is present in bacteria and archaea and contains both conserved and variable regions.</li>
+            <li>The conserved regions allow comparison between different organisms, while the variable regions help distinguish between species.</li>
+            <li>DNA is more stable than RNA and can be extracted and amplified using PCR without reverse transcription.</li>
+            <li>16S rRNA is a non-coding RNA that is not translated into a protein.</li>
+            <li>Therefore, its phylogenetic analysis is performed at the nucleotide level rather than the protein level.</li>
           </ul>
-          <p className="notice">The SQR CDS tree compares the enzyme's coding gene. A 16S tree would answer a different question about the organisms' relationships; no 16S tree was calculated here.</p>
           <a className="textlink" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7484979/" target="_blank" rel="noreferrer">16S rRNA gene sequencing ↗</a>
         </article>
       </div>
