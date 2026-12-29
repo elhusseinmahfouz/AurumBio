@@ -59,6 +59,11 @@ def tree(rows, filename):
     for clade in t.find_clades():
         if not clade.is_terminal(): clade.name = None
         assert clade.branch_length is None or clade.branch_length >= -1e-10
+    # Rotate siblings only (no topology or distance changes), so tips have
+    # consistent visual order with the existing protein tree.
+    order = {k: i for i, k in enumerate(['B01','B02','A02','A01','A03'])}
+    for clade in t.get_nonterminals():
+        clade.clades.sort(key=lambda child: min(order[x.name] for x in child.get_terminals()))
     buf=StringIO()
     Phylo.write(t,buf,'newick',format_branch_length='%0.8f')
     result=buf.getvalue().strip()
