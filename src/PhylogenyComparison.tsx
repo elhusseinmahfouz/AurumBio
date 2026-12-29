@@ -93,19 +93,6 @@ export default function PhylogenyComparison() {
           <a className="textlink" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7484979/" target="_blank" rel="noreferrer">16S rRNA gene sequencing ↗</a>
         </article>
       </div>
-      <div className="panel">
-        <details className="phylo-provenance">
-          <summary>Methods &amp; reproducible analysis files</summary>
-          <p>All five original CDS FASTA records were translated with the bacterial/archaeal genetic code (NCBI table 11) and checked against the exact corresponding protein FASTA. B01 was supplied as the genomic strand and was reverse-complemented: its translated sequence then matched all 435 amino acids. All five validated coding-strand sequences (including terminal stops) were submitted to the EMBL-EBI Clustal Omega web tool using DNA sequence type. The resulting 1,314-column nucleotide alignment and phylogenetic Newick are archived with a screenshot of the job result. For the separate matched-site identity comparison, terminal stops and gapped codon columns were excluded from the protein-guided codon alignment, retaining 406 amino acids / 1,218 nucleotides.</p>
-          <p className="muted">This is an exploratory comparison using five sequences and distance trees. The original exports contain no outgroup or bootstrap values. No inference of species ancestry or exact SQR subtype is made.</p>
-          <div className="links">
-            <a href={asset + "SQR_phylogeny_comparison.json"} download><Download size={14} /> Matched-site results JSON</a>
-            <a href={asset + "SQR_CDS_ClustalOmega.phylotree"} download><Download size={14} /> CDS tree Newick</a>
-            <a href="https://github.com/elhusseinmahfouz/AurumBio/blob/main/scripts/compare_sqr_phylogeny.py" target="_blank" rel="noreferrer">Matched-site comparison script ↗</a>
-            <a href="https://pubmed.ncbi.nlm.nih.gov/16845082/" target="_blank" rel="noreferrer">Codon alignment method ↗</a>
-          </div>
-        </details>
-      </div>
     </section>
   );
 }
