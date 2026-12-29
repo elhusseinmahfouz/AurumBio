@@ -249,9 +249,9 @@ function Hero() {
             Aurum<span>Bio</span>
           </h1>
           <p className="title">
-            Comparative Phylogenetic and Structural Analysis of Type V
-            Sulfide:Quinone Oxidoreductase in Acidophilic Bacteria and Archaea
-            Relevant to Biomining
+            Comparative Phylogenetic and Structural Analysis of Sulfide:Quinone
+            Oxidoreductase Homologs in Acidophilic Bacteria and Archaea
+            Relevant to Biomining (Type V Reference-Guided)
           </p>
           <div className="actions">
             <a className="primary" href="#introduction">

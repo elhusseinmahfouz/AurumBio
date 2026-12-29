@@ -101,12 +101,7 @@ export default function Research() {
         <Evidence stage="dataset" selected={pick("dataset").id} />
         <div className="notice">
           <strong>Classification note.</strong> The original project proposed
-          Type V for all five proteins. A01 is a sequence-identical match to the
-          characterized reference; B01 has literature support for its exact{" "}
-          <i>Acife_2600</i> locus. B02 has species-level Type V literature
-          support; A02 and A03 are candidate Type V homologs based on sequence
-          and domain evidence. The small within-family tree alone cannot
-          establish subtypes. The title is therefore qualified.
+          Type V for all five proteins. A01 matches the characterized UniProt reference Q7ZAG8.1 exactly (the 3H8L structural template has 99.76% sequence identity). B01 has a published Type V assignment for its exact <i>Acife_2600</i> locus. B02 exactly matches the historical Type V literature sequence <a href="https://www.ncbi.nlm.nih.gov/protein/ZP_05293376.1" target="_blank" rel="noreferrer">ZP_05293376.1</a>. A02 and A03 are SQR-family candidates; exact subtype remains provisional. These sequence-level assignments do not establish enzyme activity.
         </div>
         <div className="panel scroll">
           <DatasetTable />
@@ -403,8 +398,7 @@ export default function Research() {
           <p className="muted">
             GMQE and QMEANDisCo are model quality estimates. A01 and A03 use the
             3H8L template and have 356 modeled residues per chain (409 residues
-            in each target). Reported template coverage of 1.0 does not mean
-            that all residues have coordinates. The other three models use
+            in each target; residues 2–357 are present). Reported alignment coverage of 1.0 does not mean that all residues have coordinates. The other three models use
             AlphaFold-derived templates.
           </p>
         </div>
@@ -463,7 +457,7 @@ export default function Research() {
             <h3>Structural limits</h3>
             <p>
               Model confidence is predicted rather than measured; A01/A03
-              coordinates omit the C-terminal segment. The study does not
+              coordinates omit residue 1 and residues 358–409. The study does not
               quantify structural RMSD or experimentally test protein stability,
               cofactor binding, or catalysis.
             </p>
@@ -485,9 +479,10 @@ export default function Research() {
           <h3>Data audit &amp; limitations</h3>
           <ul>
             <li>
-              All five raw protein FASTAs match the saved MSA and secondary
-              structure sequences. All five NEBcutter ORFs match their protein
-              sequences.
+              All five protein FASTAs and genomic CDS regions exactly match the NCBI records rechecked on 29 December 2026. All five CDS translate to the corresponding protein (B01 requires reverse complementation).
+            </li>
+            <li>
+              Independent validation recovered the same two groupings in both trees. See the latest validation report in the research evidence.
             </li>
             <li>
               All five PDBs contain the mapped functional residues, with
@@ -498,16 +493,6 @@ export default function Research() {
               KEGG organism pathway for A01 was unavailable in the collected
               data; B01 pathway is available without a saved entry text.
             </li>
-            <li>
-              The manual also covers DDBJ, EMBL, Ensembl and additional BLAST
-              variants. Separate results for those are not in this archive; NCBI
-              and related tools form the actual workflow shown.
-            </li>
-            <li>
-              Type V membership beyond accession-level support is provisional; a
-              reference-rich subtype tree and biochemical tests would strengthen
-              the classification.
-            </li>
           </ul>
         </div>
       </section>
@@ -517,7 +502,7 @@ export default function Research() {
             <p className="eyebrow">REFERENCES</p>
             <h2>References &amp; research files</h2>
           </div>
-          <p>SQR literature and original NCBI flatfiles for the five proteins.</p>
+          <p>SQR literature, NCBI flatfiles, original analysis files and the latest CDS phylogeny and validation evidence.</p>
         </div>
         <div className="two">
           <div className="panel">
@@ -533,7 +518,7 @@ export default function Research() {
                 <a href="https://doi.org/10.1002/prot.22665" target="_blank" rel="noreferrer">Article ↗</a>
               </li>
               <li>
-                Liljeqvist M, Rzhepishevska OI &amp; Dopson M (2013). Gene identification and substrate regulation in <i>Acidithiobacillus ferrivorans</i>. <i>Applied and Environmental Microbiology</i> 79:951–957.{" "}
+                Liljeqvist M, Rzhepishevska OI &amp; Dopson M (2013). Gene identification and substrate regulation provide insights into sulfur accumulation during bioleaching with the psychrotolerant acidophile <i>Acidithiobacillus ferrivorans</i>. <i>Applied and Environmental Microbiology</i> 79:951–957.{" "}
                 <a href="https://doi.org/10.1128/AEM.02989-12" target="_blank" rel="noreferrer">Article ↗</a>
               </li>
               <li>
@@ -545,18 +530,19 @@ export default function Research() {
           </div>
           <div className="panel">
             <h3 id="ncbi-references">NCBI protein flatfiles (GenPept)</h3>
-            <p className="muted">Original annotated protein records for all five organisms in this project.</p>
+            <p className="muted">Protein records rechecked against the five original FASTA sequences on 29 December 2026.</p>
             <ol className="refs">
               {S.map((s) => (
                 <li key={s.id}>
                   <strong>{s.id}</strong> · <i>{s.name}</i><br />
-                  <a href={"https://www.ncbi.nlm.nih.gov/protein/" + s.accession + "?report=GenPept"} target="_blank" rel="noreferrer">{s.accession} · Flatfile ↗</a>
+                  <a href={"https://www.ncbi.nlm.nih.gov/protein/" + s.accession + "?report=GenPept"} target="_blank" rel="noreferrer">{s.accession} · Flatfile ↗</a>{" · "}<a href={"assets/validation/ncbi/" + s.accession + ".gp"} download>Saved record</a>
                 </li>
               ))}
             </ol>
-            <h3 className="spaced">Original research files</h3>
-            <p className="muted">Browse all screenshots and PDF reports in one place.</p>
+            <h3 className="spaced">Research files &amp; evidence</h3>
+            <p className="muted">Original screenshots and reports, CDS tree evidence, and the latest validation results.</p>
             <EvidenceLibrary />
+            <a className="textlink" href="https://github.com/elhusseinmahfouz/AurumBio" target="_blank" rel="noreferrer">Latest files on GitHub ↗</a>
             <Shared />
             <div className="paneltop">
               <label htmlFor="fileSelect">Dataset files</label>

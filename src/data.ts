@@ -40,10 +40,10 @@ export const fixed = (n: number, p = 2) => Number(n).toFixed(p);
 export const sample = (id: string) => S.find((s) => s.id === id)!;
 export const classification = {
   B01: "Type V locus supported",
-  B02: "Candidate; species-level support",
-  A01: "Type V reference sequence match",
-  A02: "Candidate Type V homolog",
-  A03: "Candidate Type V homolog",
+  B02: "Type V literature sequence match",
+  A01: "Characterized Type V reference match",
+  A02: "SQR homolog; subtype provisional",
+  A03: "SQR homolog; subtype provisional",
 };
 export const colorAt = (v) => {
   const t = Math.max(0, Math.min(1, (v - 25) / 75)),

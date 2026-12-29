@@ -1,12 +1,16 @@
 # AurumBio
 
+**Live website:** https://tmi-313-elhussein.vercel.app/
+
+**Latest research data:** [public/assets](public/assets) · [Validation report](public/assets/validation/AurumBio_Validation_Report.pdf) · [NCBI rechecked records](public/assets/validation/ncbi) · [CDS tree and comparison files](public/assets/phylogeny-comparison)
+
 ## Present on Windows
 
 1. Extract the entire ZIP into a writable folder. Install Node.js LTS (22.12 or newer, 24 recommended) if needed.
 2. Double-click **Start AurumBio.cmd**, or open a terminal in this folder and run `node serve.mjs`.
 3. Open http://127.0.0.1:4174 in Chrome or Edge. Keep the terminal open. Press Ctrl+C to stop.
 
-The launcher serves the included production build on this computer only. It requires no npm install or internet connection. External publications and database websites need internet access. Opening index.html directly bypasses the local server and will not work.
+The launcher serves a locally generated production build on this computer only. If you cloned the repository, run npm install and npm run build first. A previously built distribution requires no npm install or internet connection. External publications and database websites need internet access. Opening index.html directly bypasses the local server and will not work.
 
 ## Presenting
 
@@ -40,9 +44,9 @@ Import the project root containing package.json. Choose Vite, Node 24, build com
 - src/Molecule.tsx loads 3Dmol.js and the supplied model files on demand.
 - src/data.ts exposes the original data and preserves the source Newick parser and classification labels.
 - src/style.css contains responsive layout, typography, motion and design tokens.
-- public contains the unchanged data.js and 90 original assets. SHA256SUMS.txt is the manifest from the supplied archive. verify.mjs checks source and production copies.
+- public contains the original data.js, research assets, evidence, and supplementary CDS phylogeny and validation. SHA256SUMS.txt lists every public data/evidence file. verify.mjs checks source and production copies.
 - dist is the built site. serve.mjs is only for local previews.
-- original.zip is the untouched uploaded source. To restore it, extract it separately.
+- The original uploaded research archive remains unchanged in the [research-data release](https://github.com/elhusseinmahfouz/AurumBio/releases/tag/research-data). The current repository contains the latest supplementary data and evidence; download the current main branch ZIP to obtain the latest source and data.
 
 React, TypeScript, Vite, Tailwind CSS, Motion, Lucide and 3Dmol.js power the frontend. The charts use React with native SVG and HTML. Fonts are bundled locally.
 
@@ -70,3 +74,18 @@ The live CDS tree now uses the genuine EMBL-EBI Clustal Omega DNA run
 The original protein tree is retained, and the supplemental matched-site
 calculations above are separate from the published Clustal tree results.
 The Clustal screenshot, alignment and Newick are archived alongside the input.
+
+## Final data validation (29 December 2026)
+
+- All 5 protein sequences and all 5 genomic regions independently re-fetched from NCBI match the archived inputs exactly; B01 requires reverse complementation to translate. All five translated CDS match the original proteins.
+- Both Clustal Omega trees were independently reconstructed from the archived alignments, with the same unrooted splits and branch distances agreeing within 0.00002. Independent bootstrap: 1,000 replicates per alignment, both splits 100%. The original Clustal exports do not include bootstrap support.
+- A01 matches Q7ZAG8.1 (100%; 3H8L template 99.76%); B01 is the published Acife_2600 locus; B02 exactly matches the historical Type V accession ZP_05293376.1. A02 and A03 are SQR-family subtype candidates.
+- Archived BLAST, ProtParam, secondary structure, InterProScan, SWISS-MODEL/PyMOL, KEGG and NEBcutter values were cross-checked against their corresponding source files. This is computational data validation, not a wet-lab study.
+
+Run the offline audit (requires NumPy, Biopython and the Poppler pdftotext command):
+
+    python scripts/validate_research.py
+    npm run build
+    npm run verify
+
+See [VALIDATION.md](VALIDATION.md) and [the evidence PDF](public/assets/validation/AurumBio_Validation_Report.pdf).

@@ -81,10 +81,10 @@ export function Shared() {
           <Download size={14} />
           {
             [
-              "MSA",
-              "Identity matrix",
-              "Newick tree",
-              "Original tree PNG",
+              "Protein alignment",
+              "Protein identity matrix",
+              "Protein Newick tree",
+              "Protein tree screenshot",
               "Restriction summary CSV",
               "Model quality CSV",
               "Secondary structure CSV",
@@ -92,6 +92,13 @@ export function Shared() {
           }
         </a>
       ))}
+      <a href="assets/phylogeny-comparison/SQR_CDS_coding_strand.fasta" download><Download size={14} /> CDS coding FASTA</a>
+      <a href="assets/phylogeny-comparison/SQR_CDS_ClustalOmega.aln" download><Download size={14} /> CDS alignment</a>
+      <a href="assets/phylogeny-comparison/SQR_CDS_ClustalOmega.phylotree" download><Download size={14} /> CDS Newick tree</a>
+      <a href="assets/evidence/SQR-CDS-clustal-omega-tree.jpg" download><Download size={14} /> CDS tree screenshot</a>
+      <a href="assets/phylogeny-comparison/SQR_matched_pairwise_identity.csv" download><Download size={14} /> DNA / protein matched-site results</a>
+      <a href="assets/validation/AurumBio_Validation_Report.pdf" download><Download size={14} /> Latest validation report</a>
+      <a href="assets/validation/validation_results.json" download><Download size={14} /> Validation results JSON</a>
     </div>
   );
 }
@@ -240,6 +247,7 @@ export function Dataset({ choose }) {
             </button>
           </div>
           <code tabIndex={0}>{dna ? s.dna : s.sequence}</code>
+          {dna && <p className="muted">{s.id === "B01" ? "Original genomic strand shown. B01 is on the reverse strand; the CDS tree uses its reverse complement." : "Original coding-strand sequence shown."} The DNA region includes the terminal stop codon.</p>}
           <Files s={s} keys="protein dna" />
           <div className="row">
             <a href="#sequence">Analyze {s.id} ↗</a>
@@ -280,7 +288,10 @@ export function Blast({ s }: Props) {
     [sort, order] = useState(0);
   const fields = ["subject", "identity", "length", "evalue", "bits"],
     key = fields[Math.abs(sort) - 1];
-  const hits = s.files[db + "Hits"] || [];
+  const hits = (s.files[db + "Hits"] || []).map(h => ({
+    ...h,
+    subject: h.subject.match(/^=HYPERLINK\(.*,"([^"]+)"\)$/)?.[1] || h.subject
+  }));
   const rows = hits
     .filter((h) => h.subject.toLowerCase().includes(query.toLowerCase()))
     .sort((a, b) =>

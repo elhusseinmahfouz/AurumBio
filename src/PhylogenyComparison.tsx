@@ -59,7 +59,7 @@ export default function PhylogenyComparison() {
           <div><span>Same amino acid, different codon</span><strong>{selected.sameAADifferentCodon}</strong><small>of {comparison.codonColumns} paired codons</small></div>
         </div>
         <p>Both trees recover the same main unrooted groupings: the bacterial pair B01–B02 and the archaeal pair A01–A03, with A02 separate from both pairs. For A01–A03, 80.30% of matched amino acids are identical compared with 72.91% of matched DNA bases; 167 codons differ while encoding the same amino acid. B01–B02 show a similar pattern (79.80% amino acid identity and 74.63% DNA identity).</p>
-        <p className="muted">The identity comparison is a separate codon-matched calculation over 406 ungapped amino acid positions and their 1,218 corresponding bases, not the direct Clustal Omega alignments or their identity matrices. DNA and protein percentages have different alphabets; more identity alone does not prove a better tree. These are gene-family relationships, not a species tree or proof of enzyme function.</p>
+        <p className="muted">The identity comparison is a separate codon-matched calculation over 406 ungapped amino acid positions and their 1,218 corresponding bases, not the direct Clustal Omega alignments or their identity matrices. DNA and protein percentages have different alphabets; more identity alone does not prove a better tree. These are unrooted gene-family relationships, not a species tree or proof of enzyme function.</p>
         <div className="links"><a href={asset+"SQR_matched_pairwise_identity.csv"} download><Download size={14} /> Pairwise results CSV</a></div>
       </div>
       <div className="two phylo-explain">
@@ -67,7 +67,7 @@ export default function PhylogenyComparison() {
           <p className="eyebrow">WHY PROTEIN FOR SQR?</p>
           <h3><GitBranch size={19} /> Compare the enzyme itself</h3>
           <ul>
-            <li>SQR is a protein-coding enzyme. Its amino acid sequence is directly related to its structure, catalytic residues and function.</li>
+            <li>SQR is an enzyme encoded by a protein-coding gene. Its amino acid sequence is directly related to its structure, catalytic residues and function.</li>
             <li>Several DNA codons can encode the same amino acid. For example, GTT and GTC both encode valine.</li>
             <li>Protein sequences can make conserved regions easier to recognize across distant bacteria and archaea, while synonymous DNA changes and repeated substitutions can obscure some of that signal.</li>
             <li>DNA still matters: it retains synonymous variation and may distinguish closely related strains that have nearly identical proteins.</li>

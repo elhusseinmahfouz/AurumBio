@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-29",
+  "scope": "Archived data, current NCBI records, independent distance tree validation; no wet-lab validation",
+  "samples": {
+    "B01": {
+      "accession": "AEM48682.1",
+      "organism": "Acidithiobacillus ferrivorans",
+      "protein_aa": 435,
+      "CDS_nt_including_stop": 1308,
+      "coding_strand": "-",
+      "NCBI_protein_and_genome_match": true,
+      "source_analysis_values_checked": true,
+      "coordinates": {
+        "A": {
+          "count": 435,
+          "start": 1,
+          "end": 435
+        }
+      },
+      "conserved_positions_modeled_chain_A": 80,
+      "NEB_enzymes": 250,
+      "NEB_zero_cutters": 114,
+      "NEB_single_cutters": 56,
+      "KEGG": "organism-level map only"
+    },
+    "B02": {
+      "accession": "AIA55076.1",
+      "organism": "Acidithiobacillus caldus",
+      "protein_aa": 430,
+      "CDS_nt_including_stop": 1293,
+      "coding_strand": "+",
+      "NCBI_protein_and_genome_match": true,
+      "source_analysis_values_checked": true,
+      "coordinates": {
+        "A": {
+          "count": 430,
+          "start": 1,
+          "end": 430
+        }
+      },
+      "conserved_positions_modeled_chain_A": 80,
+      "NEB_enzymes": 250,
+      "NEB_zero_cutters": 99,
+      "NEB_single_cutters": 52,
+      "KEGG": "gene-level saved entry"
+    },
+    "A01": {
+      "accession": "WP_152939632.1",
+      "organism": "Acidianus ambivalens",
+      "protein_aa": 409,
+      "CDS_nt_including_stop": 1230,
+      "coding_strand": "+",
+      "NCBI_protein_and_genome_match": true,
+      "source_analysis_values_checked": true,
+      "coordinates": {
+        "A": {
+          "count": 356,
+          "start": 2,
+          "end": 357
+        },
+        "B": {
+          "count": 356,
+          "start": 2,
+          "end": 357
+        }
+      },
+      "conserved_positions_modeled_chain_A": 72,
+      "NEB_enzymes": 250,
+      "NEB_zero_cutters": 143,
+      "NEB_single_cutters": 60,
+      "KEGG": "not collected"
+    },
+    "A02": {
+      "accession": "AGO60934.1",
+      "organism": "Ferroplasma acidarmanus",
+      "protein_aa": 411,
+      "CDS_nt_including_stop": 1236,
+      "coding_strand": "+",
+      "NCBI_protein_and_genome_match": true,
+      "source_analysis_values_checked": true,
+      "coordinates": {
+        "A": {
+          "count": 411,
+          "start": 1,
+          "end": 411
+        }
+      },
+      "conserved_positions_modeled_chain_A": 80,
+      "NEB_enzymes": 250,
+      "NEB_zero_cutters": 138,
+      "NEB_single_cutters": 51,
+      "KEGG": "gene-level saved entry"
+    },
+    "A03": {
+      "accession": "BAB67593.1",
+      "organism": "Sulfurisphaera tokodaii",
+      "protein_aa": 409,
+      "CDS_nt_including_stop": 1230,
+      "coding_strand": "+",
+      "NCBI_protein_and_genome_match": true,
+      "source_analysis_values_checked": true,
+      "coordinates": {
+        "A": {
+          "count": 356,
+          "start": 2,
+          "end": 357
+        },
+        "B": {
+          "count": 356,
+          "start": 2,
+          "end": 357
+        }
+      },
+      "conserved_positions_modeled_chain_A": 72,
+      "NEB_enzymes": 250,
+      "NEB_zero_cutters": 163,
+      "NEB_single_cutters": 39,
+      "KEGG": "gene-level saved entry"
+    }
+  },
+  "protein": {
+    "alignment_columns": 438,
+    "identical_nongap_columns": 80,
+    "topology_matches": true,
+    "max_patristic_difference": 1.055524106607919e-05,
+    "bootstrap_replicates": 1000,
+    "bootstrap_support_percent": {
+      "A01-A03": 100.0,
+      "B01-B02": 100.0
+    },
+    "pairwise_identity_percent": {
+      "A01-A02": 62.1,
+      "A01-A03": 80.44,
+      "A01-B01": 27.59,
+      "A01-B02": 28.08,
+      "A02-A03": 58.44,
+      "A02-B01": 30.15,
+      "A02-B02": 29.66,
+      "A03-B01": 30.05,
+      "A03-B02": 30.54,
+      "B01-B02": 80.0
+    }
+  },
+  "CDS": {
+    "alignment_columns": 1314,
+    "identical_nongap_columns": 312,
+    "topology_matches": true,
+    "max_patristic_difference": 8.04160688672173e-06,
+    "bootstrap_replicates": 1000,
+    "bootstrap_support_percent": {
+      "A01-A03": 100.0,
+      "B01-B02": 100.0
+    },
+    "pairwise_identity_percent": {
+      "A01-A02": 62.2,
+      "A01-A03": 73.09,
+      "A01-B01": 41.58,
+      "A01-B02": 41.58,
+      "A02-A03": 60.57,
+      "A02-B01": 41.79,
+      "A02-B02": 41.06,
+      "A03-B01": 41.09,
+      "A03-B02": 40.85,
+      "B01-B02": 74.71
+    }
+  },
+  "reference_sequence_checks": {
+    "A01_Q7ZAG8.1": {
+      "identity_percent": 100,
+      "PDB_3H8L_template_identity_percent": 99.75550079345703
+    },
+    "B02_ZP_05293376.1": {
+      "identity_percent": 100,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153061/ (Figure 3, Type V SqrE)"
+    },
+    "B01_Acife_2600": {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3568537/",
+      "note": "NCBI GenPept locus and published Type V assignment; not experimental activity proof"
+    }
+  },
+  "matched_comparison": {
+    "protein_positions": 406,
+    "CDS_positions": 1218,
+    "all_pairs_validated": true
+  }
+}

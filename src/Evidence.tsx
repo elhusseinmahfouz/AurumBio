@@ -4,11 +4,11 @@ import { S, shared, sample } from "./data";
 import "./evidence.css";
 
 type EvidenceFile = { title: string; url: string; kind: "screenshot" | "image" | "pdf" | "export"; note?: string };
-type Stage = "dataset" | "blast" | "msa" | "phylogeny" | "phylogeny-dna" | "properties" | "domains" | "pathway" | "secondary" | "structure" | "residues" | "restriction";
+type Stage = "dataset" | "blast" | "msa" | "phylogeny" | "phylogeny-dna" | "validation" | "properties" | "domains" | "pathway" | "secondary" | "structure" | "residues" | "restriction";
 const screenshot = (title: string, filename: string): EvidenceFile => ({title, url: "assets/evidence/" + filename, kind:"screenshot"});
 const exported = (title: string, url: string, kind: EvidenceFile["kind"] = "export"): EvidenceFile => ({title,url,kind});
 const stageTitles: Record<Stage,string> = {
-  dataset:"NCBI sequence retrieval", blast:"NCBI BLASTp", msa:"Clustal Omega multiple sequence alignment", phylogeny:"Clustal Omega phylogenetic tree", "phylogeny-dna":"Clustal Omega CDS phylogenetic tree",
+  dataset:"NCBI sequence retrieval", blast:"NCBI BLASTp", msa:"Clustal Omega multiple sequence alignment", phylogeny:"Clustal Omega phylogenetic tree", "phylogeny-dna":"Clustal Omega CDS phylogenetic tree", validation:"Latest data validation",
   properties:"ExPASy ProtParam", domains:"InterProScan domain annotation", pathway:"KEGG sulfur metabolism", secondary:"NovoPro ProtSS", structure:"SWISS-MODEL", residues:"PyMOL", restriction:"NEBcutter",
 };
 const kinds = { screenshot:"Original screenshot", image:"Original image export", pdf:"Original PDF", export:"Original file" };
@@ -19,7 +19,9 @@ function getFiles(stage: Stage, id: string): EvidenceFile[] {
   switch(stage) {
     case "dataset": return [
       ...(id==="B01"? [screenshot("NCBI protein flatfile · record details","B01-ncbi-flatfile-1.png"),screenshot("NCBI protein flatfile · features and sequence","B01-ncbi-flatfile-2.png")]:[]),
-      exported("Downloaded protein sequence (FASTA)",f.protein), exported("Downloaded CDS (FASTA)",f.dna)
+      exported("Downloaded protein sequence (FASTA)",f.protein), exported("Original genomic CDS region (FASTA)",f.dna),
+      exported("NCBI GenPept record (rechecked 29 Dec 2026)","assets/validation/ncbi/"+s.accession+".gp"),
+      exported("NCBI genomic region (rechecked 29 Dec 2026)","assets/validation/ncbi/"+id+"_genomic.fasta")
     ];
     case "blast": return [
       screenshot("Graphic summary",id+"-blast-graphic-summary.png"),
@@ -39,6 +41,10 @@ function getFiles(stage: Stage, id: string): EvidenceFile[] {
       exported("Clustal Omega CDS phylogenetic tree (Newick)","assets/phylogeny-comparison/SQR_CDS_ClustalOmega.phylotree"),
       exported("Clustal Omega CDS alignment","assets/phylogeny-comparison/SQR_CDS_ClustalOmega.aln"),
       exported("Five validated CDS sequences (input FASTA)","assets/phylogeny-comparison/SQR_CDS_coding_strand.fasta")
+    ];
+    case "validation": return [
+      {...exported("AurumBio validation report (29 Dec 2026)","assets/validation/AurumBio_Validation_Report.pdf","pdf"),note:"Supplementary computational audit, not an original tool screenshot or wet-lab report."},
+      exported("Validation results JSON","assets/validation/validation_results.json")
     ];
     case "properties": return [exported(id+" ProtParam results",f.protparam,"pdf")];
     case "domains": return [
@@ -66,7 +72,7 @@ export function Evidence({ stage, selected = "B01" }: {stage:Stage;selected?:str
   const dialog=useRef<HTMLDialogElement>(null);
   const [organism,setOrganism]=useState(selected);
   const [index,setIndex]=useState(0);
-  const sharedStage = stage==="msa"||stage==="phylogeny"||stage==="phylogeny-dna";
+  const sharedStage = stage==="msa"||stage==="phylogeny"||stage==="phylogeny-dna"||stage==="validation";
   const files=getFiles(stage,organism);
   const initialFiles=getFiles(stage,selected);
   const current=files[index]||files[0];
@@ -90,7 +96,7 @@ export function Evidence({ stage, selected = "B01" }: {stage:Stage;selected?:str
         onKeyDown={e=>{if(e.key==="ArrowRight"&&index<files.length-1){e.preventDefault();e.stopPropagation();navigate(index+1)}else if(e.key==="ArrowLeft"&&index>0){e.preventDefault();e.stopPropagation();navigate(index-1)}}}>
         <div className="evidence-shell">
           <div className="evidence-heading">
-            <div><p className="eyebrow">{stage==="phylogeny-dna"?"Research evidence · supplementary analysis":"Research evidence · original archive"}</p><h3>{stageTitles[stage]}</h3></div>
+            <div><p className="eyebrow">{stage==="phylogeny-dna"||stage==="validation"?"Research evidence · supplementary analysis":"Research evidence · original archive"}</p><h3>{stageTitles[stage]}</h3></div>
             <button type="button" className="evidence-close" aria-label="Close evidence" onClick={()=>dialog.current?.close()}><X size={22}/></button>
           </div>
           <div className="evidence-toolbar">
@@ -125,7 +131,7 @@ type GalleryFile = EvidenceFile & { stage: Stage; organism: string };
 const galleryFiles: GalleryFile[] = Array.from(
   new Map(
     (Object.keys(stageTitles) as Stage[]).flatMap(stage => {
-      const sharedStage = stage === "msa" || stage === "phylogeny" || stage === "phylogeny-dna";
+      const sharedStage = stage === "msa" || stage === "phylogeny" || stage === "phylogeny-dna" || stage === "validation";
       return (sharedStage ? [S[0]] : S).flatMap(s =>
         getFiles(stage, s.id)
           .filter(file => file.kind !== "export" && Boolean(file.url))
@@ -173,7 +179,7 @@ export function EvidenceLibrary({ hero = false }: { hero?: boolean }) {
           <div><p className="eyebrow">Research archive &amp; supplementary analysis</p><h3>Research evidence library</h3></div>
           <button type="button" className="evidence-close" aria-label="Close research evidence library" onClick={() => dialog.current?.close()}><X size={22}/></button>
         </div>
-        <p className="gallery-intro">Original screenshots, image exports, PDF reports and the supplementary CDS tree evidence, organized by tool and organism. Open any file at full size or download it.</p>
+        <p className="gallery-intro">Original screenshots, image exports, PDF reports, the CDS tree screenshot and latest validation report, organized by tool and organism. Open any file at full size or download it.</p>
         <div className="gallery-counts"><span><Camera size={16}/>{galleryImages} images</span><span><FileText size={16}/>{galleryPdfs} PDFs</span></div>
         <div className="gallery-filters">
           <label>Analysis step<select aria-label="Filter evidence by analysis step" value={stage} onChange={e => setStage(e.target.value)}>
