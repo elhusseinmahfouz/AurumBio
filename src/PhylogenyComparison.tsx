@@ -51,9 +51,6 @@ export default function PhylogenyComparison() {
           <p className="muted">The same five coding DNA sequences were aligned directly with Clustal Omega. The interactive tree uses its exported phylogenetic Newick result.</p>
         </div>
       </div>
-      <div className="notice">
-        <strong>Reading the trees.</strong> Gold = Bacteria; blue = Archaea. Hover or tap a branch to inspect its length. Both Clustal distance trees are displayed in a convenient layout; no outgroup or bootstrap support was supplied. Branch lengths use different alphabets and should not be compared as absolute evolutionary rates.
-      </div>
       <div className="panel phylo-comparison">
         <div className="paneltop">
           <div><p className="eyebrow">MATCHED SITE COMPARISON</p><h3>Do the trees tell the same story?</h3></div>
@@ -100,7 +97,7 @@ export default function PhylogenyComparison() {
         <details className="phylo-provenance">
           <summary>Methods &amp; reproducible analysis files</summary>
           <p>All five original CDS FASTA records were translated with the bacterial/archaeal genetic code (NCBI table 11) and checked against the exact corresponding protein FASTA. B01 was supplied as the genomic strand and was reverse-complemented: its translated sequence then matched all 435 amino acids. All five validated coding-strand sequences (including terminal stops) were submitted to the EMBL-EBI Clustal Omega web tool using DNA sequence type. The resulting 1,314-column nucleotide alignment and phylogenetic Newick are archived with a screenshot of the job result. For the separate matched-site identity comparison, terminal stops and gapped codon columns were excluded from the protein-guided codon alignment, retaining 406 amino acids / 1,218 nucleotides.</p>
-          <p className="muted">This is an exploratory comparison using five sequences and distance trees. No inference of branch confidence, species ancestry or exact SQR subtype is made.</p>
+          <p className="muted">This is an exploratory comparison using five sequences and distance trees. The original exports contain no outgroup or bootstrap values. No inference of species ancestry or exact SQR subtype is made.</p>
           <div className="links">
             <a href={asset + "SQR_phylogeny_comparison.json"} download><Download size={14} /> Matched-site results JSON</a>
             <a href={asset + "SQR_CDS_ClustalOmega.phylotree"} download><Download size={14} /> CDS tree Newick</a>
