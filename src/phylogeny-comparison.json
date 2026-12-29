@@ -1,0 +1,130 @@
+{
+  "method": "Neighbor joining; uncorrected p-distance; complete deletion of gapped codon columns",
+  "biopythonVersion": "1.89",
+  "originalProteinColumns": 438,
+  "codonColumns": 406,
+  "dnaSites": 1218,
+  "conservedDNA": 313,
+  "conservedProtein": 80,
+  "samples": {
+    "A01": {
+      "strand": "+",
+      "cdsLength": 1230,
+      "proteinLength": 409,
+      "proteinAccession": "WP_152939632.1",
+      "dnaAccession": "NZ_CP045482.1:1814373-1815602",
+      "translationMatch": true,
+      "stopCodon": "TGA"
+    },
+    "A02": {
+      "strand": "+",
+      "cdsLength": 1236,
+      "proteinLength": 411,
+      "proteinAccession": "AGO60934.1",
+      "dnaAccession": "NC_021592.1:942739-943974",
+      "translationMatch": true,
+      "stopCodon": "TGA"
+    },
+    "A03": {
+      "strand": "+",
+      "cdsLength": 1230,
+      "proteinLength": 409,
+      "proteinAccession": "BAB67593.1",
+      "dnaAccession": "NC_003106.2:2487424-2488653",
+      "translationMatch": true,
+      "stopCodon": "TGA"
+    },
+    "B01": {
+      "strand": "-",
+      "cdsLength": 1308,
+      "proteinLength": 435,
+      "proteinAccession": "AEM48682.1",
+      "dnaAccession": "CP002985.1:2585118-2586425",
+      "translationMatch": true,
+      "stopCodon": "TGA"
+    },
+    "B02": {
+      "strand": "+",
+      "cdsLength": 1293,
+      "proteinLength": 430,
+      "proteinAccession": "AIA55076.1",
+      "dnaAccession": "CP005986.1:1213935-1215227",
+      "translationMatch": true,
+      "stopCodon": "TGA"
+    }
+  },
+  "pairs": [
+    {
+      "a": "A01",
+      "b": "A02",
+      "dnaIdentity": 62.8079,
+      "proteinIdentity": 62.069,
+      "sameAADifferentCodon": 133
+    },
+    {
+      "a": "A01",
+      "b": "A03",
+      "dnaIdentity": 72.9064,
+      "proteinIdentity": 80.2956,
+      "sameAADifferentCodon": 167
+    },
+    {
+      "a": "A01",
+      "b": "B01",
+      "dnaIdentity": 41.133,
+      "proteinIdentity": 27.5862,
+      "sameAADifferentCodon": 78
+    },
+    {
+      "a": "A01",
+      "b": "B02",
+      "dnaIdentity": 41.4614,
+      "proteinIdentity": 28.0788,
+      "sameAADifferentCodon": 81
+    },
+    {
+      "a": "A02",
+      "b": "A03",
+      "dnaIdentity": 61.2479,
+      "proteinIdentity": 58.3744,
+      "sameAADifferentCodon": 120
+    },
+    {
+      "a": "A02",
+      "b": "B01",
+      "dnaIdentity": 41.5435,
+      "proteinIdentity": 30.0493,
+      "sameAADifferentCodon": 88
+    },
+    {
+      "a": "A02",
+      "b": "B02",
+      "dnaIdentity": 41.0509,
+      "proteinIdentity": 29.5567,
+      "sameAADifferentCodon": 87
+    },
+    {
+      "a": "A03",
+      "b": "B01",
+      "dnaIdentity": 40.9688,
+      "proteinIdentity": 30.0493,
+      "sameAADifferentCodon": 88
+    },
+    {
+      "a": "A03",
+      "b": "B02",
+      "dnaIdentity": 40.8867,
+      "proteinIdentity": 30.5419,
+      "sameAADifferentCodon": 88
+    },
+    {
+      "a": "B01",
+      "b": "B02",
+      "dnaIdentity": 74.6305,
+      "proteinIdentity": 79.803,
+      "sameAADifferentCodon": 166
+    }
+  ],
+  "dnaTree": "(A01:0.13064450,((B02:0.12725780,B01:0.12643678):0.27124384,A02:0.18893678):0.05531609,A03:0.14029146):0.00000000;",
+  "proteinTree": "((B02:0.10016420,B01:0.10180624):0.40578818,A02:0.19519704,(A03:0.10160099,A01:0.09544335):0.10406404):0.00000000;"
+}

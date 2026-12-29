@@ -45,3 +45,22 @@ Import the project root containing package.json. Choose Vite, Node 24, build com
 - original.zip is the untouched uploaded source. To restore it, extract it separately.
 
 React, TypeScript, Vite, Tailwind CSS, Motion, Lucide and 3Dmol.js power the frontend. The charts use React with native SVG and HTML. Fonts are bundled locally.
+
+### Supplemental DNA-level SQR phylogeny
+
+The original five CDS/protein FASTAs are used. B01's genomic strand is
+reverse-complemented; all five CDS translations match the corresponding
+protein exactly. The original Clustal protein alignment guides the codon
+alignment; terminal stops and gapped codons are removed from distance
+inference. The DNA and matched protein neighbor-joining trees use uncorrected
+p-distances over 1,218 nucleotide sites / 406 amino acids respectively. These
+are unrooted exploratory gene trees without bootstrap support. The original
+Clustal tree remains available.
+
+To regenerate the supplemental files:
+```sh
+python -m pip install biopython==1.89
+python scripts/compare_sqr_phylogeny.py
+```
+
+Inputs and derived FASTA, Newick, CSV and JSON are under `public/assets/`.

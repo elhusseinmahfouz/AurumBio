@@ -116,9 +116,9 @@ const stages = [
   ],
   [
     "phylogeny",
-    "Clustal Omega",
+    "Clustal Omega / Biopython",
     "Explore relationships",
-    "Aligned sequences → Newick distance tree",
+    "Aligned proteins and CDS → Newick distance trees",
   ],
   [
     "properties",
@@ -493,7 +493,7 @@ export function Figure({ src, alt }) {
     </Zoom>
   );
 }
-export function Tree() {
+export function Tree({ newick = tree, level = "protein", dnaSamples = {} }: { newick?: string; level?: "protein" | "dna"; dnaSamples?: Record<string, { dnaAccession: string; cdsLength: number; strand: string }> } = {}) {
   const [id, set] = useState("");
   const [activeBranch, setActiveBranch] = useState<string | null>(null);
   const [tip, setTip] = useState<{
@@ -504,7 +504,7 @@ export function Tree() {
   } | null>(null);
 
   const { root, scale } = useMemo(() => {
-    const parsed = parseTree(tree);
+    const parsed = parseTree(newick);
     let leaves = 0,
       max = 0;
     function place(n: any, d: number) {
@@ -521,7 +521,7 @@ export function Tree() {
     }
     place(parsed, 0);
     return { root: parsed, scale: 380 / (max || 1) };
-  }, []);
+  }, [newick]);
 
   const X = (n: any) => 32 + n.d * scale;
 
@@ -623,7 +623,7 @@ export function Tree() {
         }}
       >
         <title>
-          {s.name} · {s.accession}
+          {s.name} · {level === "dna" ? dnaSamples[s.id]?.dnaAccession : s.accession}
         </title>
         <circle r="6" fill={s.domain === "Bacteria" ? "#d8af61" : "#79aabd"} />
         <text x="13" y="4">
@@ -641,7 +641,7 @@ export function Tree() {
       <Zoom>
         <svg
           viewBox="0 0 610 390"
-          aria-label="Newick distance tree"
+          aria-label={level === "dna" ? "SQR coding DNA distance tree" : "SQR protein distance tree"}
           onClick={() => hideBranch()}
         >
           {draw(root)}
@@ -666,11 +666,12 @@ export function Tree() {
       <div className="notice">
         {s ? (
           <>
-            {s.id} · <i>{s.name}</i> · {s.accession} · {s.sequence.length} aa ·{" "}
-            {classification[s.id]}
+            {s.id} · <i>{s.name}</i> · {level === "dna" && dnaSamples[s.id] ? (
+              <>{dnaSamples[s.id].dnaAccession} · {dnaSamples[s.id].cdsLength} nt (including stop) · coding strand {dnaSamples[s.id].strand}</>
+            ) : <>{s.accession} · {s.sequence.length} aa · {classification[s.id]}</>}
           </>
         ) : (
-          "Select a terminal label to inspect a protein."
+          level === "dna" ? "Select an organism to inspect its CDS." : "Select a terminal label to inspect a protein."
         )}
       </div>
     </>

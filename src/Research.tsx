@@ -2,6 +2,7 @@ import { useState, createContext, useContext } from "react";
 import { S, shared, sample } from "./data";
 import { Molecule } from "./Molecule";
 import Introduction from "./Introduction";
+import PhylogenyComparison from "./PhylogenyComparison";
 import { Evidence, EvidenceLibrary } from "./Evidence";
 import {
   Workflow,
@@ -9,7 +10,6 @@ import {
   DatasetTable,
   Blast,
   Heat,
-  Tree,
   Properties,
   PropertyTable,
   Domains,
@@ -175,46 +175,7 @@ export default function Research() {
           </p>
         </div>
       </section>
-      <section id="phylogeny">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">CLUSTAL OMEGA · NEWICK</p>
-            <h2>Phylogenetic relationships</h2>
-          </div>
-          <p>Explore the actual saved five-protein tree.</p>
-        </div>
-        <div className="two tree-layout">
-          <div className="panel">
-            <div className="paneltop">
-              <h3>Distance-based protein tree</h3>
-              <a href={shared.tree} download className="textlink">
-                Newick file
-              </a>
-            </div>
-            <Tree />
-            <Evidence stage="phylogeny" />
-            <p className="muted">
-              Branch lengths from the exported Newick file; displayed as a
-              convenient rooted layout. No outgroup or branch support was
-              supplied.
-            </p>
-          </div>
-          <div className="panel">
-            <h3>Interpretation</h3>
-            <p>
-              The two bacterial SQR candidates group closely (80% identity). The
-              archaeal proteins A01 and A03 are closely related (80.44%); A02 is
-              moderately similar to these two (62.10% and 58.44%). Cross-domain
-              identities are approximately 28–31%.
-            </p>
-            <p>
-              This is a protein-family tree, not a species phylogeny. It is
-              compatible with domain-associated sequence divergence but does not
-              resolve the direction of evolution or certify the Type V subtype.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PhylogenyComparison />
       <section id="properties">
         <div className="section-head">
           <div>

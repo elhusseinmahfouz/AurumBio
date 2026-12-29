@@ -1,0 +1,20 @@
+#phylogeny .phylo-stats,.phylo-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+#phylogeny .phylo-stats>div,.phylo-stat-row>div{min-width:0;background:#121510;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+#phylogeny .phylo-stats span,.phylo-stat-row span{color:var(--gold);font-size:12px;letter-spacing:.02em}
+#phylogeny .phylo-stats strong,.phylo-stat-row strong{color:var(--gold);font-size:clamp(23px,3vw,36px);font-family:var(--mono);line-height:1.15}
+#phylogeny .phylo-stats small,.phylo-stat-row small{color:#aaa99e;font-size:12px}
+#phylogeny .phylo-trees{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#phylogeny .phylo-trees .panel{min-width:0;padding:clamp(14px,1.5vw,24px)}
+#phylogeny .eyebrow svg,.phylo-explain h3 svg{vertical-align:middle;margin-right:5px}
+.phylo-toggle,.phylo-method-label{min-height:38px;margin-bottom:10px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.phylo-toggle button{font:12px var(--mono);padding:8px 11px;border:1px solid var(--line);background:transparent;color:#c5c7bb;border-radius:7px;cursor:pointer}
+.phylo-toggle button[aria-pressed="true"]{color:#f0d08a;background:#382e19;border-color:#8e773b}
+.phylo-method-label{color:#b9cbd0;font:12px var(--mono)}
+.phylo-meter{height:8px;border-radius:10px;background:#34382e;overflow:hidden}.phylo-meter i{display:block;height:100%;border-radius:10px;background:#d8af61;transition:width 250ms}.phylo-meter.dna i{background:#79aabd}
+#phylogeny .phylo-explain{margin-top:22px;align-items:stretch}
+.phylo-explain ul{padding-left:1.25em;list-style:disc;line-height:1.6}.phylo-explain li{margin-bottom:12px}
+.phylo-provenance summary{color:var(--gold);cursor:pointer;font-weight:600}.phylo-provenance p{margin-top:15px}
+#phylogeny .phylo-downloads{display:flex;flex-wrap:wrap;gap:12px}
+#phylogeny .notice{overflow-wrap:anywhere}
+@media(max-width:1000px){#phylogeny .phylo-trees{grid-template-columns:1fr}}
+@media(max-width:620px){#phylogeny .phylo-stats,.phylo-stat-row{grid-template-columns:1fr;gap:8px}#phylogeny .phylo-stats>div,.phylo-stat-row>div{padding:12px}#phylogeny .phylo-trees .paneltop{align-items:flex-start;flex-wrap:wrap}}
