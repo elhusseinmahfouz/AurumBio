@@ -23,7 +23,6 @@ export default function PhylogenyComparison() {
         <p>Two levels of the same SQR gene: protein and coding DNA, across the original five microorganisms.</p>
       </div>
       <div className="phylo-stats">
-        <div><span>Matched dataset</span><strong>5 / 5</strong><small>CDS translations verified</small></div>
         <div><span>Original protein alignment</span><strong>438 aa</strong><small>Alignment columns</small></div>
         <div><span>CDS alignment</span><strong>1,314 nt</strong><small>Clustal Omega alignment columns</small></div>
       </div>

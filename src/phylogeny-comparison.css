@@ -1,4 +1,5 @@
 #phylogeny .phylo-stats,.phylo-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+#phylogeny .phylo-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 #phylogeny .phylo-stats>div,.phylo-stat-row>div{min-width:0;background:#121510;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
 #phylogeny .phylo-stats span,.phylo-stat-row span{color:var(--gold);font-size:12px;letter-spacing:.02em}
 #phylogeny .phylo-stats strong,.phylo-stat-row strong{color:var(--gold);font-size:clamp(23px,3vw,36px);font-family:var(--mono);line-height:1.15}
