@@ -64,3 +64,9 @@ python scripts/compare_sqr_phylogeny.py
 ```
 
 Inputs and derived FASTA, Newick, CSV and JSON are under `public/assets/`.
+
+The live CDS tree now uses the genuine EMBL-EBI Clustal Omega DNA run
+(29 December 2026, job clustalo-I20261229-153112-0316-6202028-p1m).
+The original protein tree is retained, and the supplemental matched-site
+calculations above are separate from the published Clustal tree results.
+The Clustal screenshot, alignment and Newick are archived alongside the input.
